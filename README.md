@@ -180,3 +180,7 @@ python -m braggflow.dng.evaluate relax --samples "$out/generated.npz" \
   --phase-diagram data/crystalite/2023-02-07-ppd-mp.pkl \
   --nequip checkpoints/relaxation/nequip-oam-l-*.nequip.pt2 --devices 0 1 2 3 --batch-size 64 --output "$out"
 ```
+
+### MIT License
+
+BraggFlow is distributed under the [MIT License](LICENSE).

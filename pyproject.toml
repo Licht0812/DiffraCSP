@@ -7,6 +7,7 @@ name = "braggflow"
 version = "0.1.0"
 description = "PXRD-conditioned crystal structure prediction and de novo crystal generation"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "torch==2.11.0", "triton==3.6.0", "lightning==2.6.5",
