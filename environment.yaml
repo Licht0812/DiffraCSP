@@ -1,4 +1,4 @@
-name: braggflow
+name: crystalla
 channels:
   - conda-forge
 dependencies:

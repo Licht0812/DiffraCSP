@@ -1,11 +1,11 @@
-# **[BraggFlow](braggflow/)**
+# **[Crystalla](crystalla/)**
 
-**[BraggFlow](braggflow/)** generates periodic crystal structures and solves structures from powder X-ray diffraction (PXRD). The structure predictor accepts either exact primitive-cell element counts or an element set and the total number of atoms. In the latter setting a composition predictor assigns counts to each candidate before structure generation.
+**[Crystalla](crystalla/)** generates periodic crystal structures and solves structures from powder X-ray diffraction (PXRD). The structure predictor accepts either exact primitive-cell element counts or an element set and the total number of atoms. In the latter setting a composition predictor assigns counts to each candidate before structure generation.
 
 ## Repository layout
 
 ```text
-braggflow/
+crystalla/
 ├── train.py             # DNG and conditional structure training
 ├── csp/                 # Conditional model, inference and structure matching
 ├── dng/                 # Möbius/GS model, sampling and benchmark entry point
@@ -30,7 +30,7 @@ From the repository root, create the Python 3.12 environment with PyTorch 2.11, 
 
 ```bash
 conda env create -f environment.yaml
-conda activate braggflow
+conda activate crystalla
 ```
 
 Place the model weights in `checkpoints/`. Model and output paths are relative to the repository root.
@@ -51,17 +51,17 @@ Structure prediction uses the checkpoint with the highest Top-1 match rate on th
 
 ## Training and inference
 
-Place processed MP-20 splits under `data/mp20` and processed PXRD-Bench splits under `data/pxrd_bench/processed`, or pass `--data-root` to the trainer. Each dataset root contains its manifest and split directories. To prepare MP-20 from the original train, val and test CSV files, run the first command below. GPU indices can be set with `--gpu-ids`.
+Place processed MP-20 splits under `data/mp20` and processed PXRD-Bench splits under `data/pxrd_bench/processed`, or pass `--data-root` to the trainer. To build MP-20 from the original train, val and test CSV files, choose a new or empty output directory. The preparation command publishes all three splits together and links the source CSV directory as `raw/`. GPU indices can be set with `--gpu-ids`.
 
 ```bash
-python -m braggflow.scripts.prepare_mp20 --csv-dir data/mp20/raw --output data/mp20
-python -m braggflow.train --config configs/csp/mp20.yaml
-python -m braggflow.train --config configs/csp/pxrd_bench.yaml
-python -m braggflow.scripts.train_composition --config configs/csp/mp20_composition.yaml
-python -m braggflow.scripts.train_composition --config configs/csp/pxrd_bench_composition.yaml
-python -m braggflow.train --config configs/csp/mp20_elementset.yaml --batch-size 768
-python -m braggflow.train --config configs/csp/pxrd_bench_elementset.yaml
-python -m braggflow.train --config configs/dng/mp20.yaml
+python -m crystalla.scripts.prepare_mp20 --csv-dir data/mp20-csv --output data/mp20
+python -m crystalla.train --config configs/csp/mp20.yaml
+python -m crystalla.train --config configs/csp/pxrd_bench.yaml
+python -m crystalla.scripts.train_composition --config configs/csp/mp20_composition.yaml
+python -m crystalla.scripts.train_composition --config configs/csp/pxrd_bench_composition.yaml
+python -m crystalla.train --config configs/csp/mp20_elementset.yaml --batch-size 768
+python -m crystalla.train --config configs/csp/pxrd_bench_elementset.yaml
+python -m crystalla.train --config configs/dng/mp20.yaml
 ```
 
 DNG validation uses the 2023-02-07 MP phase diagram at `data/crystalite/2023-02-07-ppd-mp.pkl` and the NequIP model under `checkpoints/relaxation/`.
@@ -69,13 +69,13 @@ DNG validation uses the 2023-02-07 MP phase diagram at `data/crystalite/2023-02-
 For CSP inference, supply a two-column CSV with a header, diffraction angles in degrees and intensities. Supply primitive-cell element counts for the exact-count model, or element symbols and the total atom count for the fine-tuned model.
 
 ```bash
-python -m braggflow.csp.inference --checkpoint checkpoints/mp20-pxrd-csp-exact-counts.pt \
+python -m crystalla.csp.inference --checkpoint checkpoints/mp20-pxrd-csp-exact-counts.pt \
   --input pattern.csv --counts '{"Li":2,"O":1}' --candidates 5
-python -m braggflow.csp.inference --checkpoint checkpoints/mp20-pxrd-csp-elementset-n.pt \
+python -m crystalla.csp.inference --checkpoint checkpoints/mp20-pxrd-csp-elementset-n.pt \
   --task elementset --input pattern.csv --elements Li O --num-atoms 3 --candidates 5
-python -m braggflow.csp.evaluate --checkpoint checkpoints/mp20-pxrd-csp-exact-counts.pt \
+python -m crystalla.csp.evaluate --checkpoint checkpoints/mp20-pxrd-csp-exact-counts.pt \
   --data-root data/mp20 --split mp20_test --candidates 20
-python -m braggflow.csp.evaluate --checkpoint checkpoints/pxrd-bench-pxrd-csp-elementset-n.pt \
+python -m crystalla.csp.evaluate --checkpoint checkpoints/pxrd-bench-pxrd-csp-elementset-n.pt \
   --data-root data/pxrd_bench/processed --split iid_test --task elementset
 ```
 
@@ -101,17 +101,17 @@ Results use the MP-20 test split and the PXRD-Bench IID test split. [PXRD-Bench,
     <tr><td>DiffCSP (composition only)</td><td>52.17</td><td>77.28</td><td></td><td></td></tr>
     <tr><td>Crystalite (composition only)</td><td>61.42</td><td>78.64</td><td>30.54</td><td>75.49</td></tr>
     <tr><td>Bragglite</td><td><ins>70.85</ins></td><td><ins>82.59</ins></td><td><ins>76.48</ins></td><td><ins>93.81</ins></td></tr>
-    <tr><td><strong><a href="results/csp/pxrd_bench/exact_counts/iid_test.json">BraggFlow</a></strong></td><td><strong>72.29</strong></td><td><strong>87.06</strong></td><td><strong>82.05</strong></td><td><strong>95.21</strong></td></tr>
+    <tr><td><strong><a href="results/csp/pxrd_bench/exact_counts/iid_test.json">Crystalla</a></strong></td><td><strong>72.29</strong></td><td><strong>87.06</strong></td><td><strong>82.05</strong></td><td><strong>95.21</strong></td></tr>
   </tbody>
   <tbody>
     <tr><th colspan="5" scope="rowgroup" align="left">Elements + N</th></tr>
     <tr><td>XRDiff</td><td>34.29</td><td>46.13</td><td>22.45</td><td>49.78</td></tr>
     <tr><td>Bragglite</td><td><ins>47.48</ins></td><td><strong>71.51</strong></td><td><ins>56.53</ins></td><td><ins>81.59</ins></td></tr>
-    <tr><td><strong><a href="results/csp/pxrd_bench/elementset_n/iid_test.json">BraggFlow</a></strong></td><td><strong>58.25</strong></td><td><ins>71.05</ins></td><td><strong>79.17</strong></td><td><strong>93.43</strong></td></tr>
+    <tr><td><strong><a href="results/csp/pxrd_bench/elementset_n/iid_test.json">Crystalla</a></strong></td><td><strong>58.25</strong></td><td><ins>71.05</ins></td><td><strong>79.17</strong></td><td><strong>93.43</strong></td></tr>
   </tbody>
 </table>
 
-**[BraggFlow](braggflow/csp/)** uses seed 42 and 25 Heun steps per candidate. Matching uses unrefined predictions and pymatgen tolerances of 0.2 for lattice lengths, 0.3 for site positions and 5° for angles. [MP-20 exact counts](results/csp/mp20/exact.json) · [MP-20 elements + N](results/csp/mp20/elementset_n.json)
+**[Crystalla](crystalla/csp/)** uses seed 42 and 25 Heun steps per candidate. Matching uses unrefined predictions and pymatgen tolerances of 0.2 for lattice lengths, 0.3 for site positions and 5° for angles. [MP-20 exact counts](results/csp/mp20/exact.json) · [MP-20 elements + N](results/csp/mp20/elementset_n.json)
 
 ### Out-of-distribution generalization
 
@@ -130,13 +130,13 @@ Pair OOD corresponds to `polymorph_ood_test` in the processed dataset. [PXRD-Ben
     <tr><td>Crystalyze</td><td>16.06</td><td>39.53</td><td>0.58</td><td>3.19</td><td>14.00</td><td>36.91</td></tr>
     <tr><td>Crystalite (composition only)</td><td>16.81</td><td>69.75</td><td>1.39</td><td>11.12</td><td>27.30</td><td>73.32</td></tr>
     <tr><td>Bragglite</td><td><ins>75.26</ins></td><td><ins>94.18</ins></td><td><ins>12.37</ins></td><td><ins>35.89</ins></td><td><ins>77.27</ins></td><td><ins>94.55</ins></td></tr>
-    <tr><td><strong><a href="results/csp/pxrd_bench/exact_counts/">BraggFlow</a></strong></td><td><strong>83.52</strong></td><td><strong>96.15</strong></td><td><strong>20.47</strong></td><td><strong>51.46</strong></td><td><strong>82.96</strong></td><td><strong>95.52</strong></td></tr>
+    <tr><td><strong><a href="results/csp/pxrd_bench/exact_counts/">Crystalla</a></strong></td><td><strong>83.52</strong></td><td><strong>96.15</strong></td><td><strong>20.47</strong></td><td><strong>51.46</strong></td><td><strong>82.96</strong></td><td><strong>95.52</strong></td></tr>
   </tbody>
   <tbody>
     <tr><th colspan="7" scope="rowgroup" align="left">Elements + N</th></tr>
     <tr><td>XRDiff</td><td>21.89</td><td>49.57</td><td>0.59</td><td>4.49</td><td>24.02</td><td>51.39</td></tr>
     <tr><td>Bragglite</td><td><ins>54.46</ins></td><td><ins>80.01</ins></td><td><ins>4.08</ins></td><td><ins>13.86</ins></td><td><ins>57.27</ins></td><td><ins>82.13</ins></td></tr>
-    <tr><td><strong><a href="results/csp/pxrd_bench/elementset_n/">BraggFlow</a></strong></td><td><strong>80.72</strong></td><td><strong>94.61</strong></td><td><strong>16.26</strong></td><td><strong>42.21</strong></td><td><strong>79.63</strong></td><td><strong>93.87</strong></td></tr>
+    <tr><td><strong><a href="results/csp/pxrd_bench/elementset_n/">Crystalla</a></strong></td><td><strong>80.72</strong></td><td><strong>94.61</strong></td><td><strong>16.26</strong></td><td><strong>42.21</strong></td><td><strong>79.63</strong></td><td><strong>93.87</strong></td></tr>
   </tbody>
 </table>
 
@@ -158,7 +158,7 @@ The benchmark evaluates 10,000 generated crystals per model. The Crystalite row 
     <tr><td>MatterGen</td><td><ins>99.78</ins></td><td><ins>83.72</ins></td><td><strong>98.10</strong></td><td><strong>91.14</strong></td><td><strong>90.26</strong></td><td>51.70</td><td>42.29</td><td>0.088</td><td>0.184</td><td>2,639</td></tr>
     <tr><td>ADiT</td><td>99.52</td><td><strong>90.15</strong></td><td>90.25</td><td>59.80</td><td>56.91</td><td><ins>76.90</ins></td><td>36.76</td><td>0.231</td><td><ins>0.089</ins></td><td>84.81</td></tr>
     <tr><td>Crystalite</td><td>99.61</td><td>81.72</td><td>95.24</td><td>79.30</td><td>77.33</td><td>69.72</td><td><strong>47.49</strong></td><td><strong>0.051</strong></td><td>0.127</td><td><ins>22.36</ins></td></tr>
-    <tr><td><strong><a href="results/dng/mp20/table2.json">BraggFlow (300k)</a></strong></td><td>99.55</td><td>81.49</td><td><ins>97.82</ins></td><td>86.73</td><td>85.65</td><td>56.55</td><td><ins>42.68</ins></td><td><ins>0.0875</ins></td><td>0.1158</td><td><strong>6.4</strong></td></tr>
+    <tr><td><strong><a href="results/dng/mp20/table2.json">Crystalla (300k)</a></strong></td><td>99.55</td><td>81.49</td><td><ins>97.82</ins></td><td>86.73</td><td>85.65</td><td>56.55</td><td><ins>42.68</ins></td><td><ins>0.0875</ins></td><td>0.1158</td><td><strong>6.4</strong></td></tr>
   </tbody>
 </table>
 
@@ -172,15 +172,15 @@ The evaluator uses the bundled Crystalite routines and the original MP-20 CSVs u
 
 ```bash
 out=output/dng/benchmark
-python -m braggflow.dng.sample --checkpoint checkpoints/mp20-dng-unconditional.pt \
+python -m crystalla.dng.sample --checkpoint checkpoints/mp20-dng-unconditional.pt \
   --output "$out" --samples 10000
-python -m braggflow.dng.evaluate quality --samples "$out/generated.npz" \
+python -m crystalla.dng.evaluate quality --samples "$out/generated.npz" \
   --data-root data/mp20 --output "$out"
-python -m braggflow.dng.evaluate relax --samples "$out/generated.npz" \
+python -m crystalla.dng.evaluate relax --samples "$out/generated.npz" \
   --phase-diagram data/crystalite/2023-02-07-ppd-mp.pkl \
   --nequip checkpoints/relaxation/nequip-oam-l-*.nequip.pt2 --devices 0 1 2 3 --batch-size 64 --output "$out"
 ```
 
 ### MIT License
 
-BraggFlow is distributed under the [MIT License](LICENSE).
+Crystalla is distributed under the [MIT License](LICENSE).

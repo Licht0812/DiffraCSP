@@ -1,10 +1,9 @@
 swanlab:
-  swanlab_project: braggflow
+  swanlab_project: crystalla
   swanlab_name: mp20-dng
   swanlab_mode: offline
 seed: 42
 task: dng
-dng_mode: mirage
 paths:
   data_root: data/mp20
   run_root: output/dng/mp20
@@ -26,7 +25,6 @@ model:
   pair_width: 64
   max_atoms: 20
   element_width: 12
-  subatomic_use_scalars: false
   embed_abs_coords: true
   coord_fourier_freqs: 32
   use_gaussian_splatting: true
@@ -159,10 +157,7 @@ training:
   validation_every: 10000
   generation_every: 10000
   checkpoint_every: 25000
-  gpu_ids:
-  - 0
-  - 1
-  - 2
+  gpu_ids: [0]
   dtype: float32
   float32_matmul_precision: highest
   ema_decay: 0.9999
@@ -170,7 +165,6 @@ training:
 generation:
   sampling_method: ve_edm_heun
   sampling_steps: 25
-  edm_rho: 7.0
   s_churn: 10.0
   s_min: 0.0
   s_max: 999.0

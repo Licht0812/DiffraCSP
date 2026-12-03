@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "braggflow"
+name = "crystalla"
 version = "0.1.0"
 description = "PXRD-conditioned crystal structure prediction and de novo crystal generation"
 readme = "README.md"
@@ -17,14 +17,14 @@ dependencies = [
 
 [project.optional-dependencies]
 dng-eval = [
-    "ase", "scipy", "smact==2.6", "pandas",
+    "ase", "scipy", "smact==2.6",
     "nequip==0.19.0", "openequivariance==0.8.3", "torch-sim-atomistic==0.5.2",
     "nvalchemi-toolkit-ops==0.2.0", "tqdm",
 ]
 
 [tool.setuptools.packages.find]
-include = ["braggflow*"]
+include = ["crystalla*"]
 
 [tool.setuptools.package-data]
-"braggflow._vendor.crystalite" = ["LICENSE"]
-"braggflow.dng.validation" = ["LICENSE"]
+"crystalla._vendor.crystalite" = ["LICENSE"]
+"crystalla.dng.validation" = ["LICENSE"]

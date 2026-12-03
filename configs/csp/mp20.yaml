@@ -1,9 +1,8 @@
 task: csp
-csp_model: mirage
 swanlab:
   swanlab_name: mp20-csp
   swanlab_mode: offline
-  swanlab_project: braggflow
+  swanlab_project: crystalla
 paths:
   spectrum_config: configs/csp/encoder.yaml
   spectrum_checkpoint: null
@@ -146,8 +145,7 @@ edm:
   aa_rho_lattice: 10.0
 training:
   seed: 42
-  gpu_ids:
-  - 3
+  gpu_ids: [0]
   cpus_per_gpu: 8
   steps: 500000
   validation_every: 5000

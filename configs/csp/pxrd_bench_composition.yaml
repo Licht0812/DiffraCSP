@@ -2,7 +2,7 @@ base_config: mp20_composition.yaml
 swanlab:
   swanlab_name: pxrd-bench-composition
 paths:
-  data_root: /mnt/cephfs/gaohanyu/Diffra/data/pxrd_bench/processed
+  data_root: data/pxrd_bench/processed
   run_root: output/composition/pxrd-bench
 data:
   workers: 4

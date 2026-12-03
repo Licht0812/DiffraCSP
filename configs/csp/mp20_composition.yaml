@@ -1,5 +1,5 @@
 swanlab:
-  swanlab_project: braggflow
+  swanlab_project: crystalla
   swanlab_name: mp20-composition
   swanlab_mode: offline
 seed: 42
@@ -27,8 +27,7 @@ training:
   steps: 200000
   log_every: 100
   validation_every: 1000
-  gpu_ids:
-  - 0
+  gpu_ids: [0]
   dtype: bfloat16
   float32_matmul_precision: high
   resume: null

@@ -7,7 +7,7 @@ paths:
   composition_checkpoint: checkpoints/mp20-pxrd-composition-elementset-n.pt
 training:
   steps: 100000
-  gpu_ids: [4]
+  gpu_ids: [0]
   encoder_trainable: false
   lr: 0.00001
   warmup_steps: 2500
