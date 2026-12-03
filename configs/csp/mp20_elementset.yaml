@@ -1,0 +1,16 @@
+base_config: mp20.yaml
+swanlab:
+  swanlab_name: mp20-elementset-finetune
+paths:
+  initialize: checkpoints/mp20-pxrd-csp-exact-counts.pt
+  run_root: output/csp/mp20-elementset-finetune
+  composition_checkpoint: checkpoints/mp20-pxrd-composition-elementset-n.pt
+training:
+  steps: 100000
+  gpu_ids: [4]
+  encoder_trainable: false
+  lr: 0.00001
+  warmup_steps: 2500
+  ema_decay: 0.999
+  ema_warmup: false
+  weight_decay: 0.01

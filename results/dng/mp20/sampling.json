@@ -1,0 +1,17 @@
+{
+  "training_run": "20261130-163431-714491",
+  "checkpoint": "checkpoints/mp20-dng-unconditional.pt",
+  "checkpoint_step": 300000,
+  "weights": "EMA",
+  "samples": 10000,
+  "seed": 42,
+  "sampling_steps": 25,
+  "nfe": 50,
+  "sampler": "ve_edm_heun",
+  "precision": "float32",
+  "sampling_batch_size": 512,
+  "device": "NVIDIA H20",
+  "devices": 1,
+  "sampling_seconds": 96.95743278018199,
+  "seconds_per_1000": 9.695743278018199
+}

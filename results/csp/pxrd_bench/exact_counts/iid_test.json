@@ -1,0 +1,13 @@
+{
+  "match_rate_top1": 0.8204972095383054,
+  "match_rate_top20": 0.952054794520548,
+  "checkpoint": "checkpoints/pxrd-bench-pxrd-csp-exact-counts.pt",
+  "checkpoint_step": 500000,
+  "data_root": "data/pxrd_bench/processed",
+  "split": "iid_test",
+  "chemical_input": "fixed_exact_stoichiometry",
+  "candidates": 20,
+  "sampling_steps": 25,
+  "seed": 42,
+  "samples": 19710
+}

@@ -1,0 +1,37 @@
+{
+  "struct_valid_pct": 99.55000000000001,
+  "comp_valid_pct": 81.49,
+  "unique_pct": 97.82,
+  "novel_pct": 86.72999999999999,
+  "un_pct": 85.65,
+  "novelty_counts": {
+    "unique": 9782,
+    "novel": 8673,
+    "unique_and_novel": 8565,
+    "total": 10000,
+    "novel_total": 10000
+  },
+  "wdist_density": 0.08745639209285083,
+  "wdist_nary": 0.1157643444949396,
+  "samples": 10000,
+  "stable_pct": 56.55,
+  "sun_pct": 42.68,
+  "thermo_checked": {
+    "un": 8565,
+    "other": 1435
+  },
+  "thermo_failed": {
+    "un": 0,
+    "other": 0
+  },
+  "stable_counts": {
+    "un": 4268,
+    "other": 1387
+  },
+  "seconds_per_1000": 9.695743278018199,
+  "sampling_device": "NVIDIA H20",
+  "stability_threshold_ev_atom": 0.1,
+  "relaxation_steps": 200,
+  "novelty_reference": "MP-20 train",
+  "distribution_reference": "MP-20 val"
+}

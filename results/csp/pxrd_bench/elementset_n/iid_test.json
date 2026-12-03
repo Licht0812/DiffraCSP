@@ -1,0 +1,13 @@
+{
+  "match_rate_top1": 0.7916793505834602,
+  "match_rate_top20": 0.9343480466768138,
+  "checkpoint": "checkpoints/pxrd-bench-pxrd-csp-elementset-n.pt",
+  "checkpoint_step": 100000,
+  "data_root": "data/pxrd_bench/processed",
+  "split": "iid_test",
+  "chemical_input": "elementset+N",
+  "candidates": 20,
+  "sampling_steps": 25,
+  "seed": 42,
+  "samples": 19710
+}

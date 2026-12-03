@@ -1,0 +1,16 @@
+{
+  "struct_valid_pct": 99.55000000000001,
+  "comp_valid_pct": 81.49,
+  "unique_pct": 97.82,
+  "novel_pct": 86.72999999999999,
+  "un_pct": 85.65,
+  "novelty_counts": {
+    "unique": 9782,
+    "novel": 8673,
+    "unique_and_novel": 8565,
+    "total": 10000,
+    "novel_total": 10000
+  },
+  "wdist_density": 0.08745639209285083,
+  "wdist_nary": 0.1157643444949396
+}

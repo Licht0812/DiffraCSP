@@ -1,0 +1,14 @@
+{
+  "match_rate_top1": 0.7228609330090647,
+  "match_rate_top20": 0.8705505195666593,
+  "checkpoint": "checkpoints/mp20-pxrd-csp-exact-counts.pt",
+  "checkpoint_step": 500000,
+  "data_root": "data/mp20",
+  "split": "mp20_test",
+  "chemical_input": "fixed_exact_stoichiometry",
+  "candidates": 20,
+  "sampling_steps": 25,
+  "seed": 42,
+  "samples": 9046,
+  "devices": 6
+}

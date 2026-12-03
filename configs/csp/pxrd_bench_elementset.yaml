@@ -1,0 +1,17 @@
+base_config: pxrd_bench.yaml
+swanlab:
+  swanlab_name: pxrd-bench-elementset-finetune
+paths:
+  data_root: /mnt/cephfs/gaohanyu/Diffra/data/pxrd_bench/processed
+  run_root: output/csp/pxrd-bench-elementset-finetune-batch768
+  initialize: checkpoints/pxrd-bench-pxrd-csp-exact-counts.pt
+  composition_checkpoint: checkpoints/pxrd-bench-pxrd-composition-elementset-n.pt
+training:
+  gpu_ids: [5]
+  steps: 100000
+  encoder_trainable: false
+  lr: 0.00001
+  warmup_steps: 2500
+  ema_decay: 0.999
+  ema_warmup: false
+  weight_decay: 0.01
