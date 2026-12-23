@@ -1,0 +1,19 @@
+base_config: mp20.yaml
+swanlab:
+  swanlab_name: pxrd-bench-csp
+paths:
+  data_root: data/pxrd_bench/processed
+  run_root: output/csp/pxrd-bench
+data:
+  batch_size: 768
+  atom_count_bins:
+  - 8
+  - 16
+  - 24
+  - 32
+  - 52
+model:
+  max_atoms: 52
+training:
+  gpu_ids: [0]
+  test_every: 0

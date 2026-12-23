@@ -1,0 +1,9 @@
+spectrum:
+  spectrum_bins: 850
+  patch_size: 30
+  patch_stride: 15
+  encoder_width: 384
+  encoder_depth: 6
+  encoder_heads: 12
+  feedforward_dim: 1024
+  dropout: 0.1

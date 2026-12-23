@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+/data/
+/output/
+/evaluation/
+/checkpoints/
+/ablations/
+/results/
+/log/
+/logs/
+*.log
