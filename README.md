@@ -1,13 +1,9 @@
 <p align="center">
   <b>DiffraCSP</b>: Asynchronous Dual-Stream Flows for Crystal Generation and Diffraction Inversion
 </p>
-
 <p align="center">
   <a href="https://licht0812.github.io/DiffraCSP/">
     <img alt="Demo" src="https://img.shields.io/badge/Interactive-Demo-38317b?style=flat-square">
-  </a>
-  <a href="https://licht0812.github.io/DiffraCSP/loop.html">
-    <img alt="Animation" src="https://img.shields.io/badge/Live-Animation-a82d77?style=flat-square">
   </a>
   <a href="https://github.com/Licht0812/DiffraCSP/stargazers">
     <img alt="Stars" src="https://img.shields.io/github/stars/Licht0812/DiffraCSP?style=social">
@@ -19,8 +15,15 @@
     <img alt="Issues" src="https://img.shields.io/github/issues/Licht0812/DiffraCSP">
   </a>
   <a href="LICENSE">
-    <img alt="License" src="https://img.shields.io/badge/license-MIT-brightgreen">
+    <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-brightgreen">
   </a>
+</p>
+<p align="center">
+  <a href="https://licht0812.github.io/DiffraCSP/">
+    <img src="docs/diffracsp.svg" alt="DiffraCSP Overview — Click to open interactive demo" width="100%">
+  </a>
+  <br>
+  <sub><i>Click the animation above to explore the <a href="https://licht0812.github.io/DiffraCSP/">interactive demo</a>.</i></sub>
 </p>
 
 ## Project Overview
