@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiffraCSP — Interactive Animation Studio</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --card: #fafafb;
+      --border: #dfe1e6;
+      --foreground: #33363b;
+      --muted-foreground: #808285;
+      --primary: #38317b;
+      --primary-foreground: #ffffff;
+      --secondary: #f2f3f6;
+      --secondary-foreground: #33363b;
+    }
+    html.dark {
+      --background: #10131c;
+      --card: #171b27;
+      --border: #2a3044;
+      --foreground: #eef0f6;
+      --muted-foreground: #969db2;
+      --primary: #8d86e0;
+      --primary-foreground: #ffffff;
+      --secondary: #202536;
+      --secondary-foreground: #eef0f6;
+    }
+    html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; padding: 18px; }
+    * { box-sizing: border-box; }
+    canvas { display: block; }
+    button, select { font-family: inherit; }
+    .hidden { display: none !important; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .max-w-\[1220px\] { max-width: 1220px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mb-2\.5 { margin-bottom: 10px; }
+    .mt-3 { margin-top: 12px; }
+    .p-2 { padding: 8px; }
+    .p-4 { padding: 16px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-2\.5 { padding-top: 10px; }
+    .pt-3 { padding-top: 12px; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-20 { width: 80px; }
+    .w-28 { width: 112px; }
+    .h-2 { height: 8px; }
+    .min-w-\[140px\] { min-width: 140px; }
+    .relative { position: relative; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .rounded-md { border-radius: 6px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .bg-\[var\(--background\)\] { background: var(--background); }
+    .bg-\[var\(--card\)\] { background: var(--card); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-white { color: #ffffff; }
+    .shadow-sm { box-shadow: 0 2px 10px rgba(30, 34, 48, 0.05); }
+    .text-xs { font-size: 12px; line-height: 1.4; }
+    .text-sm { font-size: 14px; line-height: 1.45; }
+    .text-base { font-size: 16px; line-height: 1.35; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-grab { cursor: grab; }
+    .select-none { user-select: none; }
+    button { background: transparent; color: var(--muted-foreground); }
+    @media (min-width: 768px) {
+      .md\:p-5 { padding: 20px; }
+      .md\:text-lg { font-size: 18px; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:justify-between { justify-content: space-between; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+    .inline-block { display: inline-block; }
+    .align-middle { vertical-align: middle; }
+    .mr-1 { margin-right: 4px; }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    canvas { display: block; }
+    input[type="range"] { accent-color: #a82d77; cursor: pointer; }
+    math {
+      font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
+      font-size: 14px;
+      color: var(--foreground);
+    }
+    .tab-btn[data-active="true"] {
+      background: #38317b;
+      color: #ffffff;
+      border-color: #38317b;
+    }
+    .pill-cond[data-active="true"] {
+      background: #38317b;
+      color: #ffffff;
+      border-color: #38317b;
+      font-weight: 600;
+    }
+    .pill-cell[data-active="true"] {
+      background: #a82d77;
+      color: #ffffff;
+      border-color: #a82d77;
+      font-weight: 600;
+    }
+    .pill-site[data-active="true"] {
+      background: #1d55a1;
+      color: #ffffff;
+      border-color: #1d55a1;
+      font-weight: 600;
+    }
+    .pill-elem[data-active="true"] {
+      background: #227443;
+      color: #ffffff;
+      border-color: #227443;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-5">
+  <div class="max-w-[1220px] mx-auto space-y-4">
+    <!-- Minimalist Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:rgba(168,45,119,0.13); color:#a82d77; border:1px solid rgba(168,45,119,0.35);">
+          DiffraCSP
+        </span>
+        <h1 class="text-base md:text-lg font-bold text-[var(--foreground)]">
+          Asynchronous Dual-Stream Crystal Flows
+        </h1>
+      </div>
+      <nav class="flex flex-wrap gap-1.5" id="mainTabs">
+        <button class="tab-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-tab="flow" data-active="true">
+          Flow Playground
+        </button>
+        <button class="tab-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-tab="tdit">
+          Twinnite-DiT
+        </button>
+        <button class="tab-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-tab="physics">
+          Gaussians &amp; Schedule
+        </button>
+        <button class="tab-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-tab="bench">
+          Benchmarks
+        </button>
+        <button id="btnStandaloneTheme" class="px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Dark</button>
+      </nav>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: UNIFIED FLOW PLAYGROUND                                   -->
+    <!-- ================================================================ -->
+    <section id="tab-flow" class="space-y-4">
+      <!-- Compact Control Strip  -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button class="pill-cond px-3 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-task="pxrd_exact" data-active="true">
+            PXRD-CSP (Exact)
+          </button>
+          <button class="pill-cond px-3 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-task="pxrd_elemset">
+            PXRD-CSP (Elements + N · MDM)
+          </button>
+          <button class="pill-cell px-3 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-task="dng">
+            De Novo (DNG)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button class="pill-site px-2.5 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-crystal="LaCrO3" data-active="true">
+            LaCrO₃
+          </button>
+          <button class="pill-site px-2.5 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-crystal="ScF3">
+            ScF₃
+          </button>
+          <button class="pill-site px-2.5 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-crystal="BaSn2">
+            BaSn₂
+          </button>
+          <button class="pill-site px-2.5 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" data-crystal="AlRh3">
+            AlRh₃
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" id="chkGhosts" checked class="accent-[#1d55a1]" /> Periodic
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" id="chkGaussian" checked class="accent-[#227443]" /> 3D Gaussians
+          </label>
+        </div>
+      </div>
+
+      <!-- Main Split Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 Cols: 3D Crystal Viewport with Animated Periodic Gaussians -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-bold text-[var(--foreground)]" id="crystalHeader">LaCrO₃ · Pm3̄m</h2>
+              <span id="phaseChip" class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:rgba(56,49,123,0.12); color:#38317b;">
+                Flow
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnZoomOut" class="px-2 py-0.5 rounded-md text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">−</button>
+              <button id="btnZoomIn" class="px-2 py-0.5 rounded-md text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">+</button>
+              <button id="btnResetCam" class="px-2.5 py-0.5 rounded-md text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Reset</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden border border-[var(--border)] flex-1" style="min-height: 360px;">
+            <canvas id="crystalCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+
+          <!-- Clean Timeline Strip -->
+          <div class="mt-3 pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
+            <button id="btnFlowPlay" class="px-3.5 py-1 rounded-full text-xs font-semibold text-white cursor-pointer" style="background:#a82d77;">
+              Pause
+            </button>
+            <button id="btnFlowReset" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+              Restart
+            </button>
+            <input id="sliderU" type="range" min="0" max="1000" value="0" class="flex-1 min-w-[140px]" />
+            <span id="txtStep" class="text-xs font-mono font-bold text-[var(--foreground)] whitespace-nowrap">Step 00 / 25</span>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Mode-Specific Visual Panels -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <!-- PANEL A: Animated Stage 1 MDM + DP Canvas (ONLY in Elements+N mode!) -->
+          <div id="mdmPanel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Stage 1 · Masked Diffusion (MDM + DP)</h3>
+              <span id="mdmStepBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-full" style="background:rgba(56,49,123,0.12); color:#38317b;">
+                Step 0 / 8
+              </span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-[var(--border)]" style="height: 158px;">
+              <canvas id="mdmCanvas" class="w-full h-full"></canvas>
+            </div>
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <math display="inline">
+                <msub><mi>P</mi><mi>ψ</mi></msub><mo>(</mo><mi mathvariant="bold">c</mi><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo>)</mo>
+                <mo>∝</mo>
+                <mi>exp</mi><mo>(</mo><munder><mo>∑</mo><mrow><mi>z</mi><mo>∈</mo><mi mathvariant="script">E</mi></mrow></munder><msub><mover><mi>ℓ</mi><mo>˜</mo></mover><mrow><mi>z</mi><mo>,</mo><msub><mi>c</mi><mi>z</mi></msub></mrow></msub><mo>)</mo>
+              </math>
+              <math display="inline">
+                <munder><mo>∑</mo><mi>z</mi></munder><msub><mi>c</mi><mi>z</mi></msub><mo>=</mo><mi>N</mi>
+              </math>
+            </div>
+          </div>
+
+          <!-- PANEL B: Smooth Bragg PXRD Match (ONLY in PXRD-CSP modes, HIDDEN in DNG!) -->
+          <div id="pxrdPanel" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Diffraction Match</h3>
+              <span id="pxrdSimBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-full" style="background:rgba(29,85,161,0.12); color:#1d55a1;">
+                0%
+              </span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-[var(--border)]" style="height: 162px;">
+              <canvas id="pxrdCanvas" class="w-full h-full"></canvas>
+            </div>
+          </div>
+
+          <!-- PANEL C: Asynchronous Schedule Curve (ONLY in DNG mode, replaces PXRD!) -->
+          <div id="dngSchedPanel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Asynchronous Möbius Schedule</h3>
+              <math display="inline">
+                <msub><mi>σ</mi><mi>e</mi></msub><mo>&lt;</mo><msub><mi>σ</mi><mi>y</mi></msub><mo>&lt;</mo><msub><mi>σ</mi><mi>f</mi></msub>
+              </math>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-[var(--border)]" style="height: 186px;">
+              <canvas id="dngSchedCanvas" class="w-full h-full"></canvas>
+            </div>
+          </div>
+
+          <!-- PANEL D: Compact Visual Channel Locks & Geometry Gate -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3 flex-1 flex flex-col justify-center">
+            <div id="channelBars" class="space-y-2.5"></div>
+            <div class="pt-2.5 border-t border-[var(--border)] space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold" style="color:#227443;">Periodic Gaussian Gate</span>
+                <span id="txtGateVal" class="font-mono font-bold" style="color:#227443;">0.02</span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background:rgba(34,116,67,0.16);">
+                <div id="barGateVal" class="h-full rounded-full" style="width: 2%; background:#227443;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: TWINNITE-DiT INSPECTOR (MINIMAL + LATEX MATHML)           -->
+    <!-- ================================================================ -->
+    <section id="tab-tdit" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Block</span>
+            <input id="sliderBlock" type="range" min="1" max="14" value="4" class="w-28" />
+            <span id="txtBlock" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full" style="background:rgba(56,49,123,0.13); color:#38317b;">4 / 14</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Time</span>
+            <input id="sliderTditU" type="range" min="0" max="100" value="72" class="w-28" />
+            <span id="txtTditU" class="text-xs font-mono font-bold text-[var(--foreground)]">u = 0.72</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnTditPxrd" class="pill-cond px-3 py-1 rounded-full text-xs border border-[var(--border)] cursor-pointer" data-active="true">PXRD-CSP</button>
+          <button id="btnTditDng" class="pill-cell px-3 py-1 rounded-full text-xs border border-[var(--border)] cursor-pointer">DNG</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Twinnite Block</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Click module to view formula</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-[var(--border)]" style="height: 365px;">
+            <canvas id="tditCanvas" class="w-full h-full cursor-pointer"></canvas>
+          </div>
+          <!-- Concise MathML Formula Bar -->
+          <div class="rounded-xl px-4 py-3 border border-[var(--border)] flex flex-wrap items-center justify-between gap-2" style="background:rgba(128,130,133,0.06);">
+            <span id="modTitle" class="text-xs font-bold" style="color:#a82d77;">Attention Pool</span>
+            <div id="modMath" class="overflow-x-auto"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm flex flex-col space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Attention Map</h2>
+            <span id="sitePxrdHint" class="text-xs font-semibold" style="color:#38317b;">Site + PXRD (L4, 8, 12)</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-[var(--border)] flex-1" style="min-height: 365px;">
+            <canvas id="attnCanvas" class="w-full h-full"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: ANIMATED PERIODIC GAUSSIANS & MOBIUS SCHEDULE             -->
+    <!-- ================================================================ -->
+    <section id="tab-physics" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 Cols: Live Animated Periodic Gaussian Overlap Field (Fig. 4) -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Periodic 3D Gaussian Overlap Animation</h2>
+            <div class="flex items-center gap-1.5">
+              <button id="btnOvAnim" class="pill-cell px-2.5 py-1 rounded-full text-xs border border-[var(--border)] cursor-pointer" data-active="true">Animate</button>
+              <button id="btnIso" class="pill-elem px-2.5 py-1 rounded-full text-xs border border-[var(--border)] cursor-pointer" data-active="true">Isotropic</button>
+              <button id="btnAniso" class="pill-elem px-2.5 py-1 rounded-full text-xs border border-[var(--border)] cursor-pointer">Anisotropic</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-[var(--border)]" style="height: 320px;">
+            <canvas id="overlapCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+
+          <!-- Compact MathML + Live Readouts -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="overflow-x-auto">
+              <math display="inline">
+                <msub><mi>Ω</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mi>c</mi></mrow></msub>
+                <mo>=</mo>
+                <msup>
+                  <mrow><mo>(</mo><mfrac><mrow><mn>2</mn><msub><mi>s</mi><mrow><mi>i</mi><mo>,</mo><mi>c</mi></mrow></msub><msub><mi>s</mi><mrow><mi>j</mi><mo>,</mo><mi>c</mi></mrow></msub></mrow><mrow><msubsup><mi>s</mi><mrow><mi>i</mi><mo>,</mo><mi>c</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>s</mi><mrow><mi>j</mi><mo>,</mo><mi>c</mi></mrow><mn>2</mn></msubsup></mrow></mfrac><mo>)</mo></mrow>
+                  <mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow>
+                </msup>
+                <munder><mo>∑</mo><mrow><mi mathvariant="bold">n</mi><mo>∈</mo><msub><mi mathvariant="script">G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></munder>
+                <mi>exp</mi>
+                <mo>(</mo><mo>−</mo><mfrac><msubsup><mi>r</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mi mathvariant="bold">n</mi></mrow><mn>2</mn></msubsup><mrow><mn>2</mn><msub><mi>v</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mi mathvariant="bold">n</mi><mo>,</mo><mi>c</mi></mrow></msub></mrow></mfrac><mo>)</mo>
+              </math>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span><span class="text-[var(--muted-foreground)]">Ω</span> <strong id="ovTotal" style="color:#a82d77;">0.00</strong></span>
+              <span><span class="text-[var(--muted-foreground)]">ρ</span> <strong id="ovRho" style="color:#227443;">0.00</strong></span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[var(--muted-foreground)]">g</span>
+                <input id="slOvU" type="range" min="10" max="100" value="88" class="w-20" />
+                <strong id="ovGateTxt" style="color:#1d55a1;">0.91</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Asynchronous Mobius Schedule (Fig. 3) -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3 flex flex-col">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Möbius Schedule</h2>
+            <button id="btnResetGamma" class="px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+              Defaults
+            </button>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-[var(--border)] flex-1" style="min-height: 225px;">
+            <canvas id="mobiusCanvas" class="w-full h-full"></canvas>
+          </div>
+          <div class="py-1 flex justify-center">
+            <math display="inline">
+              <msub><mi>σ</mi><mi>q</mi></msub><mo>(</mo><mi>u</mi><mo>)</mo>
+              <mo>=</mo>
+              <msubsup><mi>Ψ</mi><mi>ρ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup>
+              <mo>(</mo>
+              <mfrac>
+                <mrow><msub><mi>γ</mi><mi>q</mi></msub><mi>u</mi></mrow>
+                <mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo>)</mo><mo>+</mo><msub><mi>γ</mi><mi>q</mi></msub><mi>u</mi></mrow>
+              </mfrac>
+              <mo>)</mo>
+            </math>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-2 rounded-xl border border-[var(--border)] space-y-1">
+              <div class="flex justify-between text-xs font-bold" style="color:#227443;">
+                <math><msub><mi>γ</mi><mi>e</mi></msub></math><span id="valGe" class="font-mono">1.45</span>
+              </div>
+              <input id="slGe" type="range" min="40" max="240" value="145" class="w-full" />
+            </div>
+            <div class="p-2 rounded-xl border border-[var(--border)] space-y-1">
+              <div class="flex justify-between text-xs font-bold" style="color:#a82d77;">
+                <math><msub><mi>γ</mi><mi>y</mi></msub></math><span id="valGy" class="font-mono">1.15</span>
+              </div>
+              <input id="slGy" type="range" min="40" max="240" value="115" class="w-full" />
+            </div>
+            <div class="p-2 rounded-xl border border-[var(--border)] space-y-1">
+              <div class="flex justify-between text-xs font-bold" style="color:#1d55a1;">
+                <math><msub><mi>γ</mi><mi>f</mi></msub></math><span id="valGf" class="font-mono">1.00</span>
+              </div>
+              <input id="slGf" type="range" min="40" max="240" value="100" class="w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: BENCHMARKS ONLY                      -->
+    <!-- ================================================================ -->
+    <section id="tab-bench" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">MP-20 De Novo Pareto Frontier</h2>
+            <span class="text-xs font-mono font-bold" style="color:#a82d77;">6.4s / 1k · 42.68% S.U.N.</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-[var(--border)]" style="height: 330px;">
+            <canvas id="paretoCanvas" class="w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">PXRD-Bench Structure Recovery</h2>
+            <div class="flex gap-1.5">
+              <button id="btnBenchExact" class="pill-cond px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] cursor-pointer" data-active="true">Exact Counts</button>
+              <button id="btnBenchElem" class="pill-elem px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] cursor-pointer">Elements + N</button>
+              <button id="btnBenchTop" class="px-2.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Top-20</button>
+            </div>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-[var(--border)]" style="height: 330px;">
+            <canvas id="oodCanvas" class="w-full h-full"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (() => {
+    // =========================================================================
+    // EXACT DIFFRACSP PAPER COLOR PALETTE (Extracted from PDF Figures 1-5)
+    // =========================================================================
+    const PAPER = {
+      cell:    '#a82d77', cellMid: '#c779a8', cellLt: '#eacdde',
+      site:    '#1d55a1', siteLt:  '#c9d6e9',
+      cond:    '#38317b', condTok: '#afacc9', condLt: '#d6d1e4',
+      elem:    '#227443', elemLt:  '#caded2',
+      coral:   '#e97353', coralDk: '#8c4532',
+      steel:   '#7aabd1', slate:   '#49677d',
+      ink:     '#33363b', inkSub:  '#4b4d50', muted:  '#808285', hair: '#cfd1d2'
+    };
+
+    function getPal() {
+      const light = document.documentElement.classList.contains('light');
+      return {
+        light,
+        bg:      light ? '#ffffff' : '#12151f',
+        panel:   light ? '#fafafb' : '#181c29',
+        border:  light ? '#dfe1e6' : '#2a3044',
+        fg:      light ? '#33363b' : '#eef0f6',
+        muted:   light ? '#808285' : '#969db2',
+        grid:    light ? 'rgba(75,77,80,0.08)' : 'rgba(238,240,246,0.09)',
+        cell:    light ? PAPER.cell : '#db63ab',
+        cellBg:  light ? '#f7ecf2' : 'rgba(168,45,119,0.18)',
+        site:    light ? PAPER.site : '#5c95eb',
+        siteBg:  light ? '#edf2f9' : 'rgba(29,85,161,0.18)',
+        cond:    light ? PAPER.cond : '#8d86e0',
+        condBg:  light ? '#f2f1f8' : 'rgba(56,49,123,0.22)',
+        elem:    light ? PAPER.elem : '#48b375',
+        elemBg:  light ? '#eef6f1' : 'rgba(34,116,67,0.18)',
+        coral:   PAPER.coral,
+        steel:   PAPER.steel,
+        refFill: light ? 'rgba(175,172,201,0.44)' : 'rgba(175,172,201,0.28)',
+        boxEdge: light ? 'rgba(128,130,133,0.52)' : 'rgba(165,174,196,0.44)'
+      };
+    }
+
+    function rr(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+      ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+      ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+      ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+    }
+
+    function fitCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(220, rect.width), H = Math.max(130, rect.height);
+      if (canvas.width !== Math.round(W*dpr) || canvas.height !== Math.round(H*dpr)) {
+        canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, W, H };
+    }
+
+    function blendHex(a, b, t) {
+      const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+      return `rgb(${Math.round(((pa>>16)&255)*(1-t)+((pb>>16)&255)*t)},${Math.round(((pa>>8)&255)*(1-t)+((pb>>8)&255)*t)},${Math.round((pa&255)*(1-t)+(pb&255)*t)})`;
+    }
+
+    // =========================================================================
+    // DIFFRACSP SCHEDULE & SMOOTH GAUSSIAN PXRD ENGINE
+    // =========================================================================
+    const SIGMA_MIN = 0.002, SIGMA_MAX = 80.0, RHO = 7.0, D_DATA = 0.30;
+    function psiInv(v) { const a=Math.pow(SIGMA_MAX,1/RHO), b=Math.pow(SIGMA_MIN,1/RHO); return Math.pow((1-v)*a+v*b, RHO); }
+    function psiFwd(s) { const a=Math.pow(SIGMA_MAX,1/RHO), b=Math.pow(SIGMA_MIN,1/RHO); return (a-Math.pow(Math.max(SIGMA_MIN,Math.min(SIGMA_MAX,s)),1/RHO))/(a-b); }
+    function mobius(u, g) { return u<=0 ? 0 : (u>=1 ? 1 : (g*u)/((1-u)+g*u)); }
+    function sigmaQ(u, g) { return psiInv(mobius(u, g)); }
+    function logNorm(s) { const c=Math.max(SIGMA_MIN,Math.min(SIGMA_MAX,s)); return Math.log(c/SIGMA_MIN)/Math.log(SIGMA_MAX/SIGMA_MIN); }
+    function geomGate(sy, sf) { const c=0.125*(Math.log(Math.max(sy,1e-6))+Math.log(Math.max(sf,1e-6))); return 1/(1+Math.exp(-(-0.32-3.15*c))); }
+
+    // 4 Paper Crystals  colored with exact paper crystal colors
+    const CRYSTALS = {
+      LaCrO3: {
+        title: 'LaCrO₃ · Pm3̄m', N: 5,
+        counts: [
+          { el: 'La', c: 1, col: PAPER.steel, dist: [0.06, 0.72, 0.16, 0.04, 0.02] },
+          { el: 'Cr', c: 1, col: PAPER.cond,  dist: [0.05, 0.68, 0.20, 0.05, 0.02] },
+          { el: 'O',  c: 3, col: PAPER.coral, dist: [0.02, 0.08, 0.18, 0.64, 0.08] }
+        ],
+        L: [[3.89,0,0],[0,3.89,0],[0,0,3.89]],
+        atoms: [
+          { el: 'La', Z: 57, r: 13.0, color: PAPER.steel, f: [0,0,0] },
+          { el: 'Cr', Z: 24, r: 10.4, color: PAPER.cond,  f: [0.5,0.5,0.5] },
+          { el: 'O',  Z: 8,  r: 8.0,  color: PAPER.coral, f: [0.5,0.5,0] },
+          { el: 'O',  Z: 8,  r: 8.0,  color: PAPER.coral, f: [0.5,0,0.5] },
+          { el: 'O',  Z: 8,  r: 8.0,  color: PAPER.coral, f: [0,0.5,0.5] }
+        ],
+        noiseF: [[0.32,-0.27,0.30],[-0.34,0.28,-0.23],[0.25,-0.34,0.34],[-0.28,0.33,-0.30],[0.35,0.24,-0.32]],
+        noiseL: [0.30,-0.22,0.26, 0.22,-0.18,0.20]
+      },
+      ScF3: {
+        title: 'ScF₃ · Pm3̄m', N: 4,
+        counts: [
+          { el: 'Sc', c: 1, col: PAPER.cond,  dist: [0.04, 0.76, 0.16, 0.04] },
+          { el: 'F',  c: 3, col: PAPER.elem,  dist: [0.02, 0.10, 0.16, 0.72] }
+        ],
+        L: [[4.01,0,0],[0,4.01,0],[0,0,4.01]],
+        atoms: [
+          { el: 'Sc', Z: 21, r: 12.2, color: PAPER.cond,  f: [0,0,0] },
+          { el: 'F',  Z: 9,  r: 8.2,  color: PAPER.elem,  f: [0.5,0,0] },
+          { el: 'F',  Z: 9,  r: 8.2,  color: PAPER.elem,  f: [0,0.5,0] },
+          { el: 'F',  Z: 9,  r: 8.2,  color: PAPER.elem,  f: [0,0,0.5] }
+        ],
+        noiseF: [[-0.28,0.32,-0.25],[0.34,-0.28,0.30],[-0.30,-0.33,0.28],[0.28,0.30,-0.35]],
+        noiseL: [-0.25,0.32,-0.20, -0.20,0.22,-0.18]
+      },
+      BaSn2: {
+        title: 'BaSn₂ · P3̄m1', N: 3,
+        counts: [
+          { el: 'Ba', c: 1, col: PAPER.elem, dist: [0.05, 0.78, 0.17] },
+          { el: 'Sn', c: 2, col: PAPER.cell, dist: [0.04, 0.18, 0.78] }
+        ],
+        L: [[4.65,0,0],[-2.325,4.027,0],[0,0,5.55]],
+        atoms: [
+          { el: 'Ba', Z: 56, r: 13.5, color: PAPER.elem, f: [0,0,0] },
+          { el: 'Sn', Z: 50, r: 10.6, color: PAPER.cell, f: [0.333,0.667,0.22] },
+          { el: 'Sn', Z: 50, r: 10.6, color: PAPER.cell, f: [0.667,0.333,0.78] }
+        ],
+        noiseF: [[0.30,-0.30,0.26],[-0.32,0.26,-0.31],[0.28,0.33,-0.24]],
+        noiseL: [0.26,-0.24,0.28, 0.24,-0.20,0.22]
+      },
+      AlRh3: {
+        title: 'AlRh₃ · I4/mmm', N: 4,
+        counts: [
+          { el: 'Al', c: 1, col: PAPER.steel, dist: [0.04, 0.74, 0.18, 0.04] },
+          { el: 'Rh', c: 3, col: PAPER.coral, dist: [0.02, 0.09, 0.17, 0.72] }
+        ],
+        L: [[3.82,0,0],[0,3.82,0],[0,0,3.92]],
+        atoms: [
+          { el: 'Al', Z: 13, r: 12.2, color: PAPER.steel, f: [0,0,0] },
+          { el: 'Rh', Z: 45, r: 10.4, color: PAPER.coral, f: [0.5,0.5,0] },
+          { el: 'Rh', Z: 45, r: 10.4, color: PAPER.coral, f: [0.5,0,0.5] },
+          { el: 'Rh', Z: 45, r: 10.4, color: PAPER.coral, f: [0,0.5,0.5] }
+        ],
+        noiseF: [[0.32,-0.28,0.26],[-0.30,0.34,-0.29],[0.27,-0.32,0.33],[-0.33,0.27,-0.30]],
+        noiseL: [-0.24,0.30,-0.22, 0.20,-0.20,0.18]
+      }
+    };
+
+    // Silky-Smooth Gaussian PXRD Simulator (220 bins, rounded crests!)
+    const LAMBDA = 1.5406, BINS = 220, HKLS = [];
+    for (let h=-3;h<=3;h++) for (let k=-3;k<=3;k++) for (let l=-3;l<=3;l++) if ((h||k||l) && h*h+k*k+l*l<=12) HKLS.push([h,k,l]);
+    function inv3(m) {
+      const [a,b,c, d,e,f, g,h,i] = m;
+      const A=e*i-f*h, B=-(d*i-f*g), C=d*h-e*g, D=-(b*i-c*h), E=a*i-c*g, F=-(a*h-b*g), G=b*f-c*e, H=-(a*f-c*d), I=a*e-b*d;
+      const det = a*A+b*B+c*C || 1e-6;
+      return [A/det,D/det,G/det, B/det,E/det,H/det, C/det,F/det,I/det];
+    }
+    function computeSmoothPXRD(L, atoms, widthDeg = 1.80) {
+      const G = [0,0,0,0,0,0,0,0,0];
+      for (let r=0;r<3;r++) for (let c=0;c<3;c++) G[r*3+c] = L[r][0]*L[c][0]+L[r][1]*L[c][1]+L[r][2]*L[c][2];
+      const Ginv = inv3(G), prof = new Float32Array(BINS), twoPi = Math.PI*2;
+      for (let i=0;i<HKLS.length;i++) {
+        const [h,k,l] = HKLS[i];
+        const invD2 = h*(Ginv[0]*h+Ginv[1]*k+Ginv[2]*l)+k*(Ginv[3]*h+Ginv[4]*k+Ginv[5]*l)+l*(Ginv[6]*h+Ginv[7]*k+Ginv[8]*l);
+        if (invD2 <= 0) continue;
+        const sinT = 0.5*LAMBDA*Math.sqrt(invD2);
+        if (sinT <= 0.06 || sinT >= 0.69) continue;
+        const theta = Math.asin(sinT), tth = (2*theta*180)/Math.PI;
+        if (tth < 11 || tth > 83) continue;
+        let re=0, im=0; const damp = Math.exp(-0.75*sinT*sinT);
+        for (let j=0;j<atoms.length;j++) {
+          const at=atoms[j], ph=twoPi*(h*at.f[0]+k*at.f[1]+l*at.f[2]), fj=at.Z*damp;
+          re += fj*Math.cos(ph); im += fj*Math.sin(ph);
+        }
+        const F2 = re*re+im*im; if (F2 < 1e-2) continue;
+        const inten = ((1+Math.cos(2*theta)**2)/(sinT*sinT*Math.cos(theta)+1e-4))*F2;
+        const cb = ((tth-8)/78)*(BINS-1), sigB = (widthDeg/78)*(BINS-1), sp = Math.ceil(sigB*3.5);
+        for (let b=Math.max(0,Math.floor(cb-sp)); b<=Math.min(BINS-1,Math.ceil(cb+sp)); b++) {
+          const z = (b-cb)/sigB; prof[b] += inten*Math.exp(-0.5*z*z);
+        }
+      }
+      let mx = 1e-6; for (let b=0;b<BINS;b++) if (prof[b]>mx) mx=prof[b];
+      for (let b=0;b<BINS;b++) prof[b]/=mx;
+      return prof;
+    }
+    const TARGET_PXRDS = {};
+    Object.keys(CRYSTALS).forEach(k => { TARGET_PXRDS[k] = computeSmoothPXRD(CRYSTALS[k].L, CRYSTALS[k].atoms); });
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    let currentTab = 'flow';
+    document.querySelectorAll('#mainTabs .tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll('#mainTabs .tab-btn').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
+        ['flow', 'tdit', 'physics', 'bench'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== currentTab));
+        if (currentTab === 'physics') drawMobiusLab();
+        if (currentTab === 'bench') { drawPareto(); drawOODChart(); }
+      };
+    });
+
+    // =========================================================================
+    // TAB 1: UNIFIED FLOW PLAYGROUND (DNG w/o PXRD + MDM Animation + 3D Gaussians)
+    // =========================================================================
+    const state = {
+      task: 'pxrd_exact',
+      crystal: 'LaCrO3',
+      playing: true,
+      u: 0,           // 0..1 unified timeline (in elemset: 0..0.38 = Stage 1 MDM, 0.38..1 = Stage 2 Flow)
+      holdT: 0,
+      yaw: 0.56, pitch: 0.34, zoom: 1.0,
+      dragging: false, lastX: 0, lastY: 0,
+      clock: 0
+    };
+
+    const crystalCanvas = document.getElementById('crystalCanvas');
+    const pxrdCanvas    = document.getElementById('pxrdCanvas');
+    const mdmCanvas     = document.getElementById('mdmCanvas');
+    const dngSchedCanvas = document.getElementById('dngSchedCanvas');
+    const sliderU       = document.getElementById('sliderU');
+
+    function setTask(t) {
+      state.task = t; state.u = 0; state.holdT = 0;
+      document.querySelectorAll('[data-task]').forEach(b => b.dataset.active = (b.dataset.task === t) ? 'true' : 'false');
+      // DNG hides PXRD panel & shows Async Schedule! Elements+N shows MDM + PXRD! Exact shows PXRD!
+      document.getElementById('mdmPanel').classList.toggle('hidden', t !== 'pxrd_elemset');
+      document.getElementById('pxrdPanel').classList.toggle('hidden', t === 'dng');
+      document.getElementById('dngSchedPanel').classList.toggle('hidden', t !== 'dng');
+    }
+    document.querySelectorAll('[data-task]').forEach(b => b.onclick = () => setTask(b.dataset.task));
+
+    document.querySelectorAll('[data-crystal]').forEach(b => {
+      b.onclick = () => {
+        state.crystal = b.dataset.crystal;
+        document.getElementById('crystalHeader').textContent = CRYSTALS[state.crystal].title;
+        document.querySelectorAll('[data-crystal]').forEach(x => x.dataset.active = (x === b) ? 'true' : 'false');
+        state.u = 0; state.holdT = 0;
+      };
+    });
+
+    document.getElementById('btnFlowPlay').onclick = (e) => { state.playing = !state.playing; e.target.textContent = state.playing ? 'Pause' : 'Play'; };
+    document.getElementById('btnFlowReset').onclick = () => { state.u = 0; state.holdT = 0; };
+    sliderU.oninput = (e) => { state.u = parseInt(e.target.value, 10) / 1000; state.holdT = 0; };
+    document.getElementById('btnZoomIn').onclick = () => { state.zoom = Math.min(1.55, state.zoom + 0.14); };
+    document.getElementById('btnZoomOut').onclick = () => { state.zoom = Math.max(0.68, state.zoom - 0.14); };
+    document.getElementById('btnResetCam').onclick = () => { state.yaw = 0.56; state.pitch = 0.34; state.zoom = 1.0; };
+
+    crystalCanvas.addEventListener('pointerdown', (e) => { state.dragging = true; state.lastX = e.clientX; state.lastY = e.clientY; crystalCanvas.setPointerCapture(e.pointerId); });
+    crystalCanvas.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      state.yaw += (e.clientX - state.lastX) * 0.008;
+      state.pitch = Math.max(-1.2, Math.min(1.2, state.pitch + (e.clientY - state.lastY) * 0.008));
+      state.lastX = e.clientX; state.lastY = e.clientY;
+    });
+    crystalCanvas.addEventListener('pointerup', () => { state.dragging = false; });
+
+    function renderMdmCanvas(pal, cr, mdmProg) {
+      const { ctx, W, H } = fitCanvas(mdmCanvas);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+
+      const step = Math.min(8, Math.floor(mdmProg * 8 + 0.001));
+      document.getElementById('mdmStepBadge').textContent = mdmProg >= 1 ? `Locked · Σ = ${cr.N}` : `MDM ${step} / 8`;
+
+      const M = cr.counts.length;
+      const colW = (W - 24 - (M - 1) * 10) / M;
+      const maxK = cr.N;
+
+      // Simulate MDM iterative unmasking + brief remasking pulse at step 4!
+      let sumShown = 0;
+      cr.counts.forEach((item, idx) => {
+        const x0 = 12 + idx * (colW + 10);
+        const revealAt = (idx + 1) / (M + 0.35);
+        // Show authentic MDM remasking flicker on item 0 briefly at step 4 (mdmProg ~ 0.48..0.56)
+        const isRemasked = (idx === 0 && mdmProg > 0.47 && mdmProg < 0.56);
+        const revealed = (mdmProg >= revealAt) && !isRemasked;
+        if (revealed) sumShown += item.c;
+
+        // Top token tile: [MASK] -> Remask -> Locked count
+        rr(ctx, x0, 10, colW, 38, 9);
+        ctx.fillStyle = revealed ? pal.elemBg : (isRemasked ? pal.cellBg : pal.condBg);
+        ctx.fill();
+        ctx.strokeStyle = revealed ? pal.elem : (isRemasked ? pal.cell : pal.cond);
+        ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.fillStyle = revealed ? pal.elem : (isRemasked ? pal.cell : pal.cond);
+        ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
+        const tokTxt = revealed ? `${item.el}: ${item.c}` : (isRemasked ? `${item.el}: ↻[M]` : `${item.el}: [M]`);
+        ctx.fillText(tokTxt, x0 + (colW - ctx.measureText(tokTxt).width)/2, 33);
+
+        // Mini tilted count probability histogram P(c_z = k) below each tile!
+        const hY = 58, hH = 58;
+        rr(ctx, x0, hY, colW, hH, 7);
+        ctx.fillStyle = pal.panel; ctx.fill(); ctx.strokeStyle = pal.border; ctx.lineWidth = 1; ctx.stroke();
+
+        const barW = (colW - 14 - (maxK - 1) * 3) / maxK;
+        for (let k = 1; k <= maxK; k++) {
+          // Smoothly sharpen from uniform prior into true peaked DP distribution as mdmProg grows
+          const baseP = 1 / maxK;
+          const targetP = item.dist[k - 1] || 0.03;
+          const sharp = Math.min(1, mdmProg * 1.45);
+          const jitter = revealed ? 0 : 0.06 * Math.sin(state.clock * 7 + idx * 2 + k);
+          const prob = revealed ? (k === item.c ? 0.96 : 0.03) : Math.max(0.04, baseP*(1-sharp) + targetP*sharp + jitter);
+          const bh = prob * (hH - 22);
+          const bx = x0 + 7 + (k - 1) * (barW + 3);
+          const by = hY + hH - 16 - bh;
+          rr(ctx, bx, by, barW, bh, 2.5);
+          ctx.fillStyle = (k === item.c && (revealed || mdmProg > 0.3)) ? item.col : (pal.light ? PAPER.condTok : '#535880');
+          ctx.fill();
+          ctx.fillStyle = pal.muted; ctx.font = '600 11px ui-monospace, monospace';
+          ctx.fillText(String(k), bx + barW/2 - 3, hY + hH - 4);
+        }
+      });
+
+      // Bottom Exact DP Cardinality Bar (O(MN^2) sum = N)
+      const dpY = 126;
+      rr(ctx, 12, dpY, W - 24, 22, 6);
+      ctx.fillStyle = mdmProg >= 1 ? pal.elemBg : pal.condBg; ctx.fill();
+      ctx.strokeStyle = mdmProg >= 1 ? pal.elem : pal.cond; ctx.lineWidth = 1.1; ctx.stroke();
+      const dpStatus = mdmProg >= 1
+        ? `DP Exact Completion Locked  ·  Σ c = ${cr.N}`
+        : `DP Backtracking + Remask  ·  Revealed ${sumShown} / ${cr.N}`;
+      ctx.fillStyle = mdmProg >= 1 ? pal.elem : pal.cond;
+      ctx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(dpStatus, 12 + (W - 24 - ctx.measureText(dpStatus).width)/2, dpY + 15);
+    }
+
+    function renderDngSchedCanvas(pal, u) {
+      const { ctx, W, H } = fitCanvas(dngSchedCanvas);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+      const padL = 18, padR = 18, padT = 20, padB = 30;
+      const pW = W - padL - padR, pH = H - padT - padB;
+
+      // Subtle baseline
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, padT + pH); ctx.lineTo(padL + pW, padT + pH); ctx.stroke();
+
+      // Clearly separated smooth asynchronous decay curves matching Fig. 3 palette
+      const curves = [
+        { g: 0.55, col: pal.site, lbl: 'Coords f' },
+        { g: 1.15, col: pal.cell, lbl: 'Lattice y' },
+        { g: 2.40, col: pal.elem, lbl: 'Elements e' }
+      ];
+      curves.forEach(c => {
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const uu = i / 80, xx = padL + uu * pW;
+          const yy = padT + pH - Math.pow(1 - mobius(uu, c.g), 1.15) * (pH - 8);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.stroke();
+      });
+
+      // Vertical playhead & glowing dots
+      const curX = padL + u * pW;
+      ctx.save(); ctx.strokeStyle = pal.muted; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(curX, padT); ctx.lineTo(curX, padT + pH); ctx.stroke(); ctx.restore();
+
+      curves.forEach(c => {
+        const cy = padT + pH - Math.pow(1 - mobius(u, c.g), 1.15) * (pH - 8);
+        ctx.fillStyle = c.col; ctx.beginPath(); ctx.arc(curX, cy, 4.8, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+
+      // Clean Legend Bottom
+      let lx = padL;
+      curves.slice().reverse().forEach(c => {
+        ctx.fillStyle = c.col; ctx.beginPath(); ctx.arc(lx + 5, H - 12, 4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = pal.fg; ctx.font = '600 12px -apple-system, sans-serif';
+        ctx.fillText(c.lbl, lx + 14, H - 8);
+        lx += ctx.measureText(c.lbl).width + 32;
+      });
+    }
+
+    function renderFlowTab() {
+      const pal = getPal();
+      const cr = CRYSTALS[state.crystal];
+      const isPXRD = state.task !== 'dng';
+      const isElemSet = state.task === 'pxrd_elemset';
+
+      // Split unified timeline in Elements+N mode: [0..0.38] = Stage 1 MDM, [0.38..1.0] = Stage 2 Flow
+      const mdmSplit = 0.38;
+      const mdmProg = isElemSet ? Math.min(1, state.u / mdmSplit) : 1.0;
+      const inMdm = isElemSet && state.u < mdmSplit;
+      const uFlow = isElemSet ? Math.max(0, (state.u - mdmSplit) / (1 - mdmSplit)) : state.u;
+      const uEase = uFlow * uFlow * (3 - 2 * uFlow);
+
+      const sigE = isPXRD ? 0 : sigmaQ(uEase, 1.45);
+      const sigY = sigmaQ(uEase, 1.15);
+      const sigF = sigmaQ(uEase, 1.00);
+      const gate = geomGate(sigY, sigF);
+      const nE = isPXRD ? (inMdm ? (1 - mdmProg) : 0) : Math.pow(logNorm(sigE), 1.4);
+      const nY = Math.pow(logNorm(sigY), 1.4);
+      const nF = Math.pow(logNorm(sigF), 1.4);
+
+      sliderU.value = Math.round(state.u * 1000);
+      document.getElementById('txtStep').textContent = inMdm
+        ? `MDM ${Math.min(8, Math.floor(mdmProg*8))} / 8`
+        : `Step ${String(Math.round(uFlow * 25)).padStart(2,'0')} / 25`;
+      document.getElementById('phaseChip').textContent = inMdm
+        ? 'Stage 1: MDM'
+        : (isPXRD ? 'PXRD-CSP Flow' : 'DNG Async Flow');
+
+      document.getElementById('txtGateVal').textContent = gate.toFixed(2);
+      document.getElementById('barGateVal').style.width = `${(gate * 100).toFixed(1)}%`;
+
+      const lockSvg = (locked, col) => locked
+        ? `<svg width="14" height="15" viewBox="0 0 16 18" class="inline-block align-middle mr-1" style="margin-top:-2px;"><path d="M4.4 8.2V5.6A3.6 3.6 0 0 1 11.6 5.6V8.2" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/><rect x="1.5" y="7.5" width="13" height="9.4" rx="2.5" fill="${col}"/><circle cx="8" cy="11.6" r="1.4" fill="#fff"/><path d="M8 12v2.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>`
+        : `<svg width="14" height="15" viewBox="0 0 16 18" class="inline-block align-middle mr-1" style="margin-top:-2px;"><path d="M4.4 8.2V4.5A3.6 3.6 0 0 1 11.3 3.1" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/><rect x="1.5" y="7.5" width="13" height="9.4" rx="2.5" fill="${col}"/><circle cx="8" cy="11.6" r="1.4" fill="#fff"/><path d="M8 12v2.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+
+      // Compact Channel Bars
+      const chRows = [
+        { name: 'Elements', locked: isPXRD && !inMdm, prog: 1 - nE, col: pal.elem },
+        { name: 'Lattice',  locked: false,            prog: 1 - nY, col: pal.cell },
+        { name: 'Coords',   locked: false,            prog: 1 - nF, col: pal.site }
+      ];
+      document.getElementById('channelBars').innerHTML = chRows.map(c => `
+        <div class="space-y-1">
+          <div class="flex justify-between items-center text-xs font-semibold">
+            <span class="inline-flex items-center" style="color:${c.col};">${lockSvg(c.locked, c.col)}${c.name}</span>
+            <span class="font-mono text-[var(--muted-foreground)]">${Math.round(c.prog*100)}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background:rgba(128,130,133,0.16);">
+            <div class="h-full rounded-full" style="width:${Math.max(3, c.prog*100).toFixed(1)}%; background:${c.col};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      if (isElemSet) renderMdmCanvas(pal, cr, mdmProg);
+      if (!isPXRD) renderDngSchedCanvas(pal, uEase);
+
+      // Perturbed Crystal State
+      const scX = 1 + cr.noiseL[0]*nY, scY = 1 + cr.noiseL[1]*nY, scZ = 1 + cr.noiseL[2]*nY;
+      const sh0 = cr.noiseL[3]*nY*1.1, sh1 = cr.noiseL[4]*nY*1.1, sh2 = cr.noiseL[5]*nY*1.1;
+      const L = [
+        [cr.L[0][0]*scX + sh0, cr.L[0][1]*scX, cr.L[0][2]*scX],
+        [cr.L[1][0]*scY, cr.L[1][1]*scY + sh1, cr.L[1][2]*scY],
+        [cr.L[2][0]*scZ, cr.L[2][1]*scZ, cr.L[2][2]*scZ + sh2]
+      ];
+      const atoms = cr.atoms.map((a, i) => ({
+        ...a,
+        f: [
+          ((a.f[0] + cr.noiseF[i][0]*nF) % 1 + 1) % 1,
+          ((a.f[1] + cr.noiseF[i][1]*nF) % 1 + 1) % 1,
+          ((a.f[2] + cr.noiseF[i][2]*nF) % 1 + 1) % 1
+        ]
+      }));
+
+      // ---- RENDER 3D CRYSTAL WITH RICH ANIMATED PERIODIC GAUSSIANS ----
+      const { ctx, W, H } = fitCanvas(crystalCanvas);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+
+      const cx = W*0.5, cy = H*0.52;
+      const cosY = Math.cos(state.yaw), sinY = Math.sin(state.yaw);
+      const cosP = Math.cos(state.pitch), sinP = Math.sin(state.pitch);
+      const sc = Math.min(W, H) * 0.118 * state.zoom;
+
+      function proj(fx, fy, fz) {
+        const dx = fx-0.5, dy = fy-0.5, dz = fz-0.5;
+        const x = dx*L[0][0]+dy*L[1][0]+dz*L[2][0], y = dx*L[0][1]+dy*L[1][1]+dz*L[2][1], z = dx*L[0][2]+dy*L[1][2]+dz*L[2][2];
+        const rx = x*cosY+z*sinY, rz1 = -x*sinY+z*cosY, ry = y*cosP-rz1*sinP, rz = y*sinP+rz1*cosP;
+        const ps = 20/(20-rz);
+        return { x: cx+rx*sc*ps, y: cy-ry*sc*ps, z: rz, s: ps, wx: x, wy: y, wz: z };
+      }
+
+      // Unit cell box
+      const cpts = [];
+      for (let i=0;i<2;i++) for (let j=0;j<2;j++) for (let k=0;k<2;k++) cpts.push(proj(i,j,k));
+      [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]].forEach(([i,j]) => {
+        const isB = i===0 && (j===1||j===2||j===4);
+        ctx.beginPath(); ctx.moveTo(cpts[i].x, cpts[i].y); ctx.lineTo(cpts[j].x, cpts[j].y);
+        ctx.strokeStyle = isB ? pal.cell : pal.boxEdge; ctx.lineWidth = isB ? 2.2 : 1.3; ctx.lineCap = 'round'; ctx.stroke();
+      });
+
+      const showGhosts = document.getElementById('chkGhosts').checked;
+      const showGauss  = document.getElementById('chkGaussian').checked;
+      const disp = [];
+      atoms.forEach(at => {
+        for (let sx=-1;sx<=1;sx++) for (let sy=-1;sy<=1;sy++) for (let sz=-1;sz<=1;sz++) {
+          const isM = (sx===0&&sy===0&&sz===0);
+          if (!isM && !showGhosts) continue;
+          const nx = at.f[0]+sx, ny = at.f[1]+sy, nz = at.f[2]+sz;
+          if (isM || (nx>=-0.08&&nx<=1.08&&ny>=-0.08&&ny<=1.08&&nz>=-0.08&&nz<=1.08)) {
+            disp.push({ ...at, p: proj(nx,ny,nz), ghost: !isM, col: blendHex(at.color, PAPER.muted, nE*0.86) });
+          }
+        }
+      });
+
+      // Bonds
+      if (gate > 0.24) {
+        ctx.save(); ctx.strokeStyle = pal.fg; ctx.globalAlpha = 0.28 * gate; ctx.lineWidth = 1.9; ctx.lineCap = 'round';
+        for (let i=0;i<disp.length;i++) for (let j=i+1;j<disp.length;j++) {
+          if (disp[i].ghost && disp[j].ghost) continue;
+          const d3 = Math.hypot(disp[i].p.wx-disp[j].p.wx, disp[i].p.wy-disp[j].p.wy, disp[i].p.wz-disp[j].p.wz);
+          if (d3>0.9 && d3<2.85) { ctx.beginPath(); ctx.moveTo(disp[i].p.x, disp[i].p.y); ctx.lineTo(disp[j].p.x, disp[j].p.y); ctx.stroke(); }
+        }
+        ctx.restore();
+      }
+
+      // Rich Animated Periodic 3D Gaussian Density Shells + Overlap Midpoint Hotspots!
+      if (showGauss && gate > 0.10) {
+        const pulse = 1.0 + 0.08 * Math.sin(state.clock * 3.0);
+        // 1. Gaussian density shells + dashed iso-contour rings around sites
+        disp.forEach(a => {
+          const gr = a.r * a.p.s * state.zoom * 2.55 * pulse;
+          const rad = ctx.createRadialGradient(a.p.x, a.p.y, 2, a.p.x, a.p.y, gr);
+          const baseAl = (a.ghost ? 0.14 : 0.26) * gate;
+          rad.addColorStop(0, `rgba(233,115,83,${baseAl})`);
+          rad.addColorStop(0.55, `rgba(34,116,67,${baseAl*0.55})`);
+          rad.addColorStop(1, 'rgba(34,116,67,0)');
+          ctx.fillStyle = rad;
+          ctx.beginPath(); ctx.arc(a.p.x, a.p.y, gr, 0, Math.PI*2); ctx.fill();
+
+          if (!a.ghost) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(34,116,67,${0.32*gate})`;
+            ctx.lineWidth = 1.1; ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.arc(a.p.x, a.p.y, gr * 0.68, 0, Math.PI*2); ctx.stroke();
+            ctx.restore();
+          }
+        });
+        // 2. Glowing Gaussian Overlap Product Hotspots Ω_ij between nearby pairs (including periodic images!)
+        for (let i=0;i<disp.length;i++) {
+          for (let j=i+1;j<disp.length;j++) {
+            const a = disp[i], b = disp[j];
+            if (a.ghost && b.ghost) continue;
+            const d3 = Math.hypot(a.p.wx-b.p.wx, a.p.wy-b.p.wy, a.p.wz-b.p.wz);
+            if (d3 > 0.8 && d3 < 2.85) {
+              const mx = 0.5*(a.p.x+b.p.x), my = 0.5*(a.p.y+b.p.y);
+              const ov = Math.exp(-d3*d3 / 8.0) * gate;
+              const hr = 18 * state.zoom * (0.7 + 0.4 * ov) * pulse;
+              const hg = ctx.createRadialGradient(mx, my, 1, mx, my, hr);
+              hg.addColorStop(0, `rgba(168,45,119,${0.55*ov})`);
+              hg.addColorStop(1, 'rgba(168,45,119,0)');
+              ctx.fillStyle = hg;
+              ctx.beginPath(); ctx.arc(mx, my, hr, 0, Math.PI*2); ctx.fill();
+            }
+          }
+        }
+      }
+
+      // Depth-sorted 3D specular atoms
+      disp.sort((a,b) => a.p.z - b.p.z);
+      disp.forEach(a => {
+        const rad = a.r * a.p.s * state.zoom * (a.ghost ? 0.72 : 1.02);
+        ctx.save(); ctx.globalAlpha = a.ghost ? 0.48 : 0.98;
+        const g = ctx.createRadialGradient(a.p.x-rad*0.32, a.p.y-rad*0.32, rad*0.1, a.p.x, a.p.y, rad);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, a.col); g.addColorStop(1, '#1b1f2b');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(a.p.x, a.p.y, rad, 0, Math.PI*2); ctx.fill();
+        if (!a.ghost && rad > 9) {
+          ctx.fillStyle = '#ffffff'; ctx.font = '700 12px -apple-system, sans-serif';
+          const lbl = nE > 0.55 ? '?' : a.el;
+          ctx.fillText(lbl, a.p.x - ctx.measureText(lbl).width/2, a.p.y + 4);
+        }
+        ctx.restore();
+      });
+
+      // ---- RENDER SILKY-SMOOTH BRAGG PXRD (ONLY IN PXRD-CSP MODES!) ----
+      if (isPXRD) {
+        const pRes = fitCanvas(pxrdCanvas);
+        const pctx = pRes.ctx, pW = pRes.W, pH = pRes.H;
+        pctx.fillStyle = pal.bg; pctx.fillRect(0, 0, pW, pH);
+
+        const refP = TARGET_PXRDS[state.crystal];
+        const curP = computeSmoothPXRD(L, atoms);
+        let dot=0, na=0, nb=0;
+        for (let b=0;b<BINS;b++){ dot+=refP[b]*curP[b]; na+=refP[b]**2; nb+=curP[b]**2; }
+        const sim = Math.round((dot/(Math.sqrt(na*nb)+1e-6))*100);
+        document.getElementById('pxrdSimBadge').textContent = `${sim}%`;
+
+        const padL=14, padR=14, padT=14, padB=22, plotW=pW-padL-padR, plotH=pH-padT-padB;
+        // Smooth scanning patch window
+        const sf = 0.5 - 0.5*Math.cos(state.clock * 1.4);
+        const sx = padL + sf*(plotW - 28);
+        rr(pctx, sx, padT, 28, plotH, 5);
+        pctx.fillStyle = 'rgba(56,49,123,0.12)'; pctx.fill();
+        pctx.strokeStyle = pal.cond; pctx.lineWidth = 1; pctx.stroke();
+
+        // Target reference filled silhouette
+        pctx.beginPath(); pctx.moveTo(padL, padT+plotH);
+        for (let b=0;b<BINS;b++) pctx.lineTo(padL+(b/(BINS-1))*plotW, padT+plotH-refP[b]*plotH*0.90);
+        pctx.lineTo(padL+plotW, padT+plotH); pctx.closePath();
+        pctx.fillStyle = pal.refFill; pctx.fill();
+
+        // Smooth live generated curve
+        pctx.beginPath();
+        for (let b=0;b<BINS;b++) {
+          const xx = padL+(b/(BINS-1))*plotW, yy = padT+plotH-curP[b]*plotH*0.90;
+          if (b===0) pctx.moveTo(xx, yy); else pctx.lineTo(xx, yy);
+        }
+        pctx.strokeStyle = pal.site; pctx.lineWidth = 2.2; pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.stroke();
+
+        pctx.fillStyle = pal.muted; pctx.font = '500 12px -apple-system, sans-serif';
+        pctx.fillText('10°', padL, pH - 5);
+        pctx.fillText('2θ', pW*0.48, pH - 5);
+        pctx.fillText('85°', pW - 32, pH - 5);
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: TWINNITE-DiT INSPECTOR (MINIMAL + NATIVE LATEX MATHML)
+    // =========================================================================
+    const tditState = { block: 4, u: 0.72, pxrd: true, selected: 'pool' };
+    const MODULES = {
+      cell: {
+        title: 'Cell Stream',
+        color: '#a82d77',
+        math: `<math display="inline"><mi mathvariant="bold">y</mi><mo>=</mo><mi mathvariant="script">T</mi><mo>(</mo><mi>svec</mi><mo>(</mo><mi>log</mi><mo>(</mo><msup><mi>N</mi><mrow><mo>−</mo><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mi mathvariant="bold">G</mi><mo>)</mo><mo>)</mo><mo>)</mo></math>`
+      },
+      pool: {
+        title: 'Attention Pool',
+        color: '#a82d77',
+        math: `<math display="inline"><mi mathvariant="bold">R</mi><mo>=</mo><msub><mi>softmax</mi><mi>j</mi></msub><mo>(</mo><mfrac><mrow><msub><mi mathvariant="bold">Q</mi><mi>c</mi></msub><msubsup><mi mathvariant="bold">K</mi><mi>s</mi><mo>⊤</mo></msubsup></mrow><msqrt><msub><mi>d</mi><mi>p</mi></msub></msqrt></mfrac><mo>)</mo><mo>,</mo><mspace width="0.7em"/><msubsup><mi mathvariant="bold">B</mi><mi>c</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></msubsup><mo>=</mo><msub><mi mathvariant="bold">R</mi><mn>0</mn></msub><msup><mi mathvariant="bold">H</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></msup><msubsup><mi mathvariant="bold">R</mi><mn>0</mn><mo>⊤</mo></msubsup></math>`
+      },
+      prefix: {
+        title: 'PXRD Condition Prefix',
+        color: '#38317b',
+        math: `<math display="inline"><mi mathvariant="bold">I</mi><mo>∈</mo><msubsup><mi>ℝ</mi><mrow><mo>≥</mo><mn>0</mn></mrow><mn>850</mn></msubsup><mo>→</mo><mn>57</mn><mtext>&nbsp;tokens</mtext></math>`
+      },
+      cross: {
+        title: 'Cross-Attention (Unpool)',
+        color: '#1d55a1',
+        math: `<math display="inline"><mi>CrossAttn</mi><mo>(</mo><msub><mi mathvariant="bold">Q</mi><mi>site</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">K</mi><mi>cell</mi></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">V</mi><mi>cell</mi></msub><mo>)</mo></math>`
+      },
+      site: {
+        title: 'Site Self-Attention & Edge Pool',
+        color: '#1d55a1',
+        math: `<math display="inline"><msubsup><mi>α</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></msubsup><mo>=</mo><msub><mi>softmax</mi><mi>j</mi></msub><mo>(</mo><mfrac><mrow><msup><mrow><mo>(</mo><msubsup><mi mathvariant="bold">q</mi><mi>i</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></msubsup><mo>)</mo></mrow><mo>⊤</mo></msup><msubsup><mi mathvariant="bold">k</mi><mi>j</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></msubsup></mrow><msqrt><msub><mi>d</mi><mi>s</mi></msub></msqrt></mfrac><mo>+</mo><msubsup><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></msubsup><mo>)</mo></math>`
+      },
+      geom: {
+        title: 'Noise-Gated Periodic Geometry',
+        color: '#227443',
+        math: `<math display="inline"><msub><mi>g</mi><mrow><mi>ℓ</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>=</mo><mi>σ</mi><mo>(</mo><msub><mi>b</mi><mrow><mi>ℓ</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>−</mo><mi>softplus</mi><mo>(</mo><msub><mover><mi>κ</mi><mo>˜</mo></mover><mrow><mi>ℓ</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>)</mo><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>noise</mi></msub><mo>)</mo></math>`
+      }
+    };
+
+    let tditHitBoxes = [];
+    const tditCanvas = document.getElementById('tditCanvas');
+    const attnCanvas = document.getElementById('attnCanvas');
+
+    function updateModulePanel() {
+      const m = MODULES[tditState.selected];
+      const titleEl = document.getElementById('modTitle');
+      titleEl.textContent = m.title;
+      titleEl.style.color = m.color;
+      document.getElementById('modMath').innerHTML = m.math;
+    }
+
+    document.getElementById('sliderBlock').oninput = (e) => {
+      tditState.block = parseInt(e.target.value, 10);
+      document.getElementById('txtBlock').textContent = `${tditState.block} / 14`;
+    };
+    document.getElementById('sliderTditU').oninput = (e) => {
+      tditState.u = parseInt(e.target.value, 10) / 100;
+      document.getElementById('txtTditU').textContent = `u = ${tditState.u.toFixed(2)}`;
+    };
+    document.getElementById('btnTditPxrd').onclick = (e) => { tditState.pxrd = true; e.target.dataset.active='true'; document.getElementById('btnTditDng').dataset.active='false'; };
+    document.getElementById('btnTditDng').onclick  = (e) => { tditState.pxrd = false; e.target.dataset.active='true'; document.getElementById('btnTditPxrd').dataset.active='false'; };
+    tditCanvas.addEventListener('click', (e) => {
+      const r = tditCanvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      for (const b of tditHitBoxes) {
+        if (mx>=b.x && mx<=b.x+b.w && my>=b.y && my<=b.y+b.h) { tditState.selected = b.id; updateModulePanel(); break; }
+      }
+    });
+
+    function renderTditTab() {
+      const pal = getPal();
+      const { ctx, W, H } = fitCanvas(tditCanvas);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+      const gate = geomGate(sigmaQ(tditState.u, 1.15), sigmaQ(tditState.u, 1.0));
+      const siteHasPxrd = tditState.pxrd && [4, 8, 12].includes(tditState.block);
+      document.getElementById('sitePxrdHint').textContent = siteHasPxrd
+        ? `Block ${tditState.block}: Site + PXRD Active`
+        : (tditState.pxrd ? `Block ${tditState.block}: Cell + PXRD` : 'DNG (No PXRD)');
+
+      const m = 18, bw = W - m*2;
+      const mainW = Math.round(bw * 0.68);
+      const prefX = m + mainW + 26, prefW = bw - mainW - 26;
+      const halfMain = Math.round((mainW - 18) / 2);
+
+      tditHitBoxes = [
+        { id:'cell',   x:m,                y:20,  w:mainW,    h:60, col:pal.cell, bg:pal.cellBg, label:'Cell Stream' },
+        { id:'prefix', x:prefX,            y:20,  w:prefW,    h:60, col:pal.cond, bg:pal.condBg, label:'PXRD Prefix' },
+        { id:'pool',   x:m,                y:116, w:halfMain, h:46, col:pal.cell, bg:pal.cellBg, label:'Attention Pool' },
+        { id:'cross',  x:m + halfMain + 18,y:116, w:mainW - halfMain - 18, h:46, col:pal.site, bg:pal.siteBg, label:'Cross-Attention' },
+        { id:'site',   x:m,                y:198, w:mainW,    h:60, col:pal.site, bg:pal.siteBg, label:'Site Stream' },
+        { id:'geom',   x:m,                y:292, w:mainW,    h:54, col:pal.elem, bg:pal.elemBg, label:`Periodic 3D Gaussian Gate  (${gate.toFixed(2)})` }
+      ];
+
+      function drawArrowPath(pts, col, act = true, ph = 0) {
+        if (pts.length < 2) return;
+        const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+        const dx = last[0] - prev[0], dy = last[1] - prev[1], segL = Math.hypot(dx, dy);
+        if (segL < 2) return;
+        const ux = dx / segL, uy = dy / segL, nx = -uy, ny = ux;
+        const hl = Math.min(9.5, segL * 0.48), hw = 4.8 * (hl / 9.5);
+        const bx = last[0] - ux * hl, by = last[1] - uy * hl;
+        const sx = last[0] - ux * (hl * 0.80), sy = last[1] - uy * (hl * 0.80);
+
+        ctx.save();
+        ctx.strokeStyle = act ? col : pal.border;
+        ctx.fillStyle = act ? col : pal.border;
+        ctx.lineWidth = act ? 2.1 : 1.3;
+        ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+        if (!act) ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length - 1; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.lineTo(sx, sy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Exact symmetric arrowhead at tip
+        ctx.beginPath();
+        ctx.moveTo(last[0], last[1]);
+        ctx.lineTo(bx + nx * hw, by + ny * hw);
+        ctx.lineTo(bx - nx * hw, by - ny * hw);
+        ctx.closePath(); ctx.fill();
+
+        // Pulse dot strictly along shaft segments before arrowhead base
+        if (act) {
+          const segs = [];
+          let totalL = 0;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[i];
+            const p1 = (i === pts.length - 2) ? [bx, by] : pts[i + 1];
+            const sl = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+            segs.push([p0[0], p0[1], p1[0], p1[1], sl]);
+            totalL += sl;
+          }
+          if (totalL > 10) {
+            const p = ((state.clock * 0.72 + ph) % 1 + 1) % 1;
+            let rem = 3 + p * Math.max(2, totalL - 6);
+            for (const [ax0, ay0, ax1, ay1, sl] of segs) {
+              if (rem <= sl || sl < 0.01) {
+                const f = sl > 0 ? Math.min(1, rem / sl) : 0;
+                ctx.globalAlpha = Math.sin(Math.PI * p);
+                ctx.beginPath(); ctx.arc(ax0 + (ax1 - ax0) * f, ay0 + (ay1 - ay0) * f, 3.8, 0, Math.PI * 2); ctx.fill();
+                break;
+              }
+              rem -= sl;
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      const [bC, bP, bPl, bCr, bS, bG] = tditHitBoxes;
+      const xPool = bPl.x + bPl.w * 0.5;
+      const xCross = bCr.x + bCr.w * 0.5;
+      const xMid = bS.x + bS.w * 0.5;
+      // Site -> Pool -> Cell (exact vertical alignment, crisp arrowheads!)
+      drawArrowPath([[xPool, bS.y - 3], [xPool, bPl.y + bPl.h + 4]], pal.cell, true, 0.0);
+      drawArrowPath([[xPool, bPl.y - 3], [xPool, bC.y + bC.h + 4]], pal.cell, true, 0.35);
+      // Cell -> Cross-Attn -> Site (exact vertical alignment, crisp arrowheads!)
+      drawArrowPath([[xCross, bC.y + bC.h + 3], [xCross, bCr.y - 4]], pal.site, true, 0.2);
+      drawArrowPath([[xCross, bCr.y + bCr.h + 3], [xCross, bS.y - 4]], pal.site, true, 0.6);
+      // PXRD Prefix -> Cell (clean horizontal arrow across gap)
+      drawArrowPath([[bP.x - 3, bC.y + bC.h * 0.5], [bC.x + bC.w + 4, bC.y + bC.h * 0.5]], pal.cond, tditState.pxrd, 0.1);
+      // PXRD Prefix -> Site (clean unobstructed right-lane L-route, zero box overlaps!)
+      const xLane = bP.x + bP.w * 0.5;
+      drawArrowPath([[xLane, bP.y + bP.h + 3], [xLane, bS.y + bS.h * 0.5], [bS.x + bS.w + 4, bS.y + bS.h * 0.5]], pal.cond, siteHasPxrd, 0.5);
+      // Periodic 3D Gaussian Gate -> Site (exact centered upward arrow!)
+      drawArrowPath([[xMid, bG.y - 3], [xMid, bS.y + bS.h + 4]], pal.elem, gate > 0.08, 0.4);
+
+      tditHitBoxes.forEach(b => {
+        const sel = tditState.selected === b.id;
+        rr(ctx, b.x, b.y, b.w, b.h, 11);
+        ctx.fillStyle = b.bg; ctx.fill();
+        ctx.strokeStyle = sel ? b.col : pal.border; ctx.lineWidth = sel ? 2.4 : 1.3; ctx.stroke();
+        ctx.fillStyle = b.col; ctx.font = '700 13.5px -apple-system, sans-serif';
+        const tw = ctx.measureText(b.label).width;
+        ctx.fillText(b.label, b.x + (b.w - tw)/2, b.y + b.h/2 + 5);
+      });
+
+      // Live Attention Map
+      const aRes = fitCanvas(attnCanvas), actx = aRes.ctx, aW = aRes.W, aH = aRes.H;
+      actx.fillStyle = pal.bg; actx.fillRect(0, 0, aW, aH);
+      const nC=5, nS=5, nP=6, rows=nC+nS, cols=nC+nS+nP;
+      const padL=56, padT=44, padR=14, padB=16;
+      const cw = (aW-padL-padR)/cols, ch = (aH-padT-padB)/rows;
+
+      [{l:'Cell',c0:0,cnt:nC,col:pal.cell},{l:'Site',c0:nC,cnt:nS,col:pal.site},{l:'PXRD',c0:nC+nS,cnt:nP,col:pal.cond}].forEach(g => {
+        const gx=padL+g.c0*cw, gw=g.cnt*cw-4;
+        rr(actx, gx, 12, gw, 24, 6); actx.fillStyle=g.col; actx.fill();
+        actx.fillStyle='#fff'; actx.font='700 12px -apple-system, sans-serif';
+        actx.fillText(g.l, gx+(gw-actx.measureText(g.l).width)/2, 28);
+      });
+      [{l:'Cell',r0:0,cnt:nC,col:pal.cell},{l:'Site',r0:nC,cnt:nS,col:pal.site}].forEach(g => {
+        const gy=padT+g.r0*ch, gh=g.cnt*ch-4;
+        rr(actx, 10, gy, 40, gh, 6); actx.fillStyle=g.col; actx.fill();
+        actx.fillStyle='#fff'; actx.font='700 12px -apple-system, sans-serif';
+        actx.fillText(g.l, 10+(40-actx.measureText(g.l).width)/2, gy+gh/2+4);
+      });
+
+      for (let r=0;r<rows;r++) {
+        const isCQ = r<nC;
+        for (let c=0;c<cols;c++) {
+          const isCK=c<nC, isSK=c>=nC&&c<nC+nS;
+          let v=0, col=pal.cell;
+          const wv = 0.1*Math.sin(state.clock*2+r*0.9+c*0.7);
+          if (isCQ&&isCK) { col=pal.cell; v=(r===c?0.85:0.25+0.45*gate)+wv*0.4; }
+          else if (isCQ&&isSK) { col=pal.site; v=0.35+0.45*Math.abs(Math.sin(r+c*0.8+state.clock*0.5)); }
+          else if (isCQ) { col=pal.cond; v=tditState.pxrd?(0.4+0.45*Math.abs(Math.cos(c*1.2-state.clock*0.9+r))):0.04; }
+          else if (!isCQ&&isCK) { col=pal.cell; v=0.32+0.42*Math.abs(Math.sin(r*0.7+c*1.2+state.clock*0.5)); }
+          else if (!isCQ&&isSK) { col=pal.site; v=(r-nC===c-nC?0.9:0.18+0.62*gate*Math.abs(Math.cos((r-c)*1.1)))+wv*0.3; }
+          else { col=pal.cond; v=siteHasPxrd?(0.44+0.46*Math.abs(Math.sin(c*1.1+state.clock+r))):0.04; }
+          actx.save(); actx.globalAlpha = Math.max(0.04, Math.min(1, v));
+          rr(actx, padL+c*cw+1.5, padT+r*ch+1.5, cw-4, ch-4, 3); actx.fillStyle=col; actx.fill(); actx.restore();
+        }
+      }
+      actx.save(); actx.strokeStyle = siteHasPxrd ? pal.cond : pal.muted; actx.lineWidth = siteHasPxrd ? 2 : 1.2; actx.setLineDash([4,3]);
+      actx.strokeRect(padL+(nC+nS)*cw-1, padT+nC*ch-1, nP*cw-1, nS*ch-1); actx.restore();
+    }
+
+    // =========================================================================
+    // TAB 3: LIVE ANIMATED PERIODIC GAUSSIAN OVERLAP LAB + MOBIUS SCHEDULE
+    // =========================================================================
+    const phys = { ge: 1.45, gy: 1.15, gf: 1.0, ovU: 0.88, aniso: false, animOv: true, jx: 0.84, jy: 0.36, dragJ: false, ovPhase: 0 };
+    const ovCanvas = document.getElementById('overlapCanvas');
+
+    function bindGamma(id, key, valId) {
+      document.getElementById(id).oninput = (e) => {
+        phys[key] = parseInt(e.target.value, 10) / 100;
+        document.getElementById(valId).textContent = phys[key].toFixed(2);
+        drawMobiusLab();
+      };
+    }
+    bindGamma('slGe', 'ge', 'valGe'); bindGamma('slGy', 'gy', 'valGy'); bindGamma('slGf', 'gf', 'valGf');
+    document.getElementById('btnResetGamma').onclick = () => {
+      phys.ge=1.45; phys.gy=1.15; phys.gf=1.0;
+      document.getElementById('slGe').value=145; document.getElementById('valGe').textContent='1.45';
+      document.getElementById('slGy').value=115; document.getElementById('valGy').textContent='1.15';
+      document.getElementById('slGf').value=100; document.getElementById('valGf').textContent='1.00';
+      drawMobiusLab();
+    };
+    document.getElementById('slOvU').oninput = (e) => { phys.ovU = parseInt(e.target.value, 10) / 100; };
+    document.getElementById('btnOvAnim').onclick = (e) => { phys.animOv = !phys.animOv; e.target.dataset.active = phys.animOv ? 'true' : 'false'; };
+    document.getElementById('btnIso').onclick = (e) => { phys.aniso = false; e.target.dataset.active='true'; document.getElementById('btnAniso').dataset.active='false'; };
+    document.getElementById('btnAniso').onclick = (e) => { phys.aniso = true; e.target.dataset.active='true'; document.getElementById('btnIso').dataset.active='false'; };
+
+    ovCanvas.addEventListener('pointerdown', (e) => { phys.dragJ = true; phys.animOv = false; document.getElementById('btnOvAnim').dataset.active='false'; ovCanvas.setPointerCapture(e.pointerId); updateJ(e); });
+    ovCanvas.addEventListener('pointermove', (e) => { if (phys.dragJ) updateJ(e); });
+    ovCanvas.addEventListener('pointerup', () => { phys.dragJ = false; });
+    function updateJ(e) {
+      const r = ovCanvas.getBoundingClientRect(), sz = Math.min(r.width*0.64, r.height)*0.42;
+      const ox = r.width*0.36 - sz*0.5, oy = r.height*0.5 - sz*0.5;
+      phys.jx = (((e.clientX - r.left - ox)/sz) % 1 + 1) % 1;
+      phys.jy = (((e.clientY - r.top - oy)/sz) % 1 + 1) % 1;
+    }
+
+    // Offscreen low-res density buffer for crisp real-time Gaussian product heatmap!
+    const fieldBuf = document.createElement('canvas');
+    fieldBuf.width = 120; fieldBuf.height = 96;
+    const fieldCtx = fieldBuf.getContext('2d');
+
+    function renderOverlapLab(dt) {
+      const pal = getPal();
+      if (phys.animOv && !phys.dragJ) {
+        phys.ovPhase += dt * 0.65;
+        // Smooth figure-8 / orbit crossing right across the unit-cell boundary!
+        phys.jx = ((0.96 + 0.34 * Math.cos(phys.ovPhase)) % 1 + 1) % 1;
+        phys.jy = ((0.44 + 0.24 * Math.sin(phys.ovPhase * 1.4)) % 1 + 1) % 1;
+      }
+
+      const { ctx, W, H } = fitCanvas(ovCanvas);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+
+      const gate = geomGate(sigmaQ(phys.ovU, 1.15), sigmaQ(phys.ovU, 1.0));
+      document.getElementById('ovGateTxt').textContent = gate.toFixed(2);
+
+      const splitX = W * 0.72;
+      const cellSz = Math.min(splitX, H) * 0.43;
+      const ox = splitX * 0.5 - cellSz * 0.5, oy = H * 0.5 - cellSz * 0.5;
+      const ix = 0.22, iy = 0.45;
+      const s = 0.24;
+      const anisoAng = 0.45 + (phys.aniso ? 0.35 * Math.sin(state.clock * 1.1) : 0);
+      const ca = Math.cos(anisoAng), sa = Math.sin(anisoAng);
+
+      // ---- 1. Real-time pixel-evaluated Gaussian Overlap Product Density Heatmap ----
+      const fw = fieldBuf.width, fh = fieldBuf.height;
+      const img = fieldCtx.createImageData(fw, fh);
+      const d = img.data;
+      const inv2s2 = 1 / (2 * s * s);
+      for (let py = 0; py < fh; py++) {
+        const fy = (py / fh * H - oy) / cellSz;
+        for (let px = 0; px < fw; px++) {
+          const fx = (px / fw * splitX - ox) / cellSz;
+          // Gaussian of atom i
+          let dxi = fx - ix, dyi = fy - iy;
+          let r2i = dxi*dxi + dyi*dyi;
+          if (phys.aniso) {
+            const u1 = dxi*ca + dyi*sa, u2 = -dxi*sa + dyi*ca;
+            r2i = (u1*u1)/1.9 + (u2*u2)/0.55;
+          }
+          const gi = Math.exp(-r2i * inv2s2);
+
+          // Sum of periodic image Gaussians of atom j
+          let gj = 0;
+          for (let nx=-1;nx<=1;nx++) for (let ny=-1;ny<=1;ny++) {
+            const dxj = fx - (phys.jx + nx), dyj = fy - (phys.jy + ny);
+            let r2j = dxj*dxj + dyj*dyj;
+            if (phys.aniso) {
+              const u1 = dxj*ca - dyj*sa, u2 = dxj*sa + dyj*ca;
+              r2j = (u1*u1)/1.9 + (u2*u2)/0.55;
+            }
+            gj += Math.exp(-r2j * inv2s2);
+          }
+          gj = Math.min(1.2, gj);
+          const prod = Math.min(1, gi * gj * 2.6 * gate);
+
+          const off = (py * fw + px) * 4;
+          if (prod > 0.03) {
+            // Overlap product hotspot in vibrant paper Plum #a82d77
+            d[off]   = 168; d[off+1] = 45; d[off+2] = 119;
+            d[off+3] = Math.round(Math.min(220, prod * 235));
+          } else if (gi > 0.06 || gj > 0.06) {
+            // Individual Gaussians: Coral (#e97353) for i, Steel/Cobalt (#1d55a1) for j/j'
+            const wI = gi, wJ = gj;
+            const tot = wI + wJ + 1e-6;
+            d[off]   = Math.round((233*wI + 29*wJ)/tot);
+            d[off+1] = Math.round((115*wI + 85*wJ)/tot);
+            d[off+2] = Math.round((83*wI + 161*wJ)/tot);
+            d[off+3] = Math.round(Math.min(130, Math.max(wI, wJ) * 140 * (0.35 + 0.65*gate)));
+          } else {
+            d[off+3] = 0;
+          }
+        }
+      }
+      fieldCtx.putImageData(img, 0, 0);
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(fieldBuf, 0, 0, splitX, H);
+      ctx.restore();
+
+      // ---- 2. 3x3 Periodic Lattice Grid ----
+      for (let gx=-1;gx<=1;gx++) for (let gy=-1;gy<=1;gy++) {
+        const isC = gx===0 && gy===0;
+        ctx.strokeStyle = isC ? pal.cell : pal.grid;
+        ctx.lineWidth = isC ? 2.1 : 1.0;
+        if (!isC) ctx.setLineDash([4,4]);
+        ctx.strokeRect(ox + gx*cellSz, oy + gy*cellSz, cellSz, cellSz);
+        ctx.setLineDash([]);
+      }
+
+      // ---- 3. Animated Iso-Contour Ellipses & Overlap Vectors ----
+      const pix = ox + ix*cellSz, piy = oy + iy*cellSz;
+      function drawContour(x, y, col, ang) {
+        ctx.save(); ctx.translate(x, y);
+        if (phys.aniso) { ctx.rotate(ang); ctx.scale(1.38, 0.74); }
+        ctx.strokeStyle = col; ctx.lineWidth = 1.25; ctx.setLineDash([3,3]);
+        ctx.beginPath(); ctx.arc(0, 0, s*cellSz*1.25, 0, Math.PI*2); ctx.stroke();
+        ctx.restore();
+      }
+      drawContour(pix, piy, pal.coral, anisoAng);
+
+      let directOv = 0, periodicOv = 0;
+      for (let nx=-1;nx<=1;nx++) for (let ny=-1;ny<=1;ny++) {
+        const jxs = phys.jx + nx, jys = phys.jy + ny;
+        const dx = jxs - ix, dy = jys - iy, d2 = dx*dx + dy*dy;
+        const vEff = phys.aniso ? (2*s*s*(1 + 0.45*Math.cos(Math.atan2(dy,dx)-anisoAng)**2)) : (2*s*s);
+        const ov = Math.exp(-d2 / (2 * vEff));
+        if (nx===0 && ny===0) directOv = ov; else periodicOv += ov;
+        const pjx = ox + jxs*cellSz, pjy = oy + jys*cellSz;
+        const isM = nx===0 && ny===0;
+
+        if (ov > 0.08) {
+          drawContour(pjx, pjy, isM ? pal.site : pal.elem, -anisoAng);
+          ctx.save(); ctx.strokeStyle = pal.cell; ctx.lineWidth = 1.5 + ov*3.0;
+          ctx.setLineDash(isM ? [] : [4,3]);
+          ctx.beginPath(); ctx.moveTo(pix, piy); ctx.lineTo(pjx, pjy); ctx.stroke(); ctx.restore();
+        }
+        if (pjx > 8 && pjx < splitX - 8 && pjy > 8 && pjy < H - 8) {
+          ctx.save(); ctx.globalAlpha = isM ? 1.0 : 0.72;
+          ctx.fillStyle = isM ? pal.site : pal.elem;
+          ctx.beginPath(); ctx.arc(pjx, pjy, isM ? 9.5 : 7.2, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '700 12px -apple-system, sans-serif';
+          ctx.fillText(isM ? 'j' : "j'", pjx - 3.5, pjy + 4);
+          ctx.restore();
+        }
+      }
+      ctx.fillStyle = pal.coral; ctx.beginPath(); ctx.arc(pix, piy, 9.5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 12px -apple-system, sans-serif'; ctx.fillText('i', pix - 2.5, piy + 4);
+
+      // ---- 4. Right Mini-Visual: Fig. 4 Pair Overlap & Site Density Bars ----
+      const totOv = directOv + periodicOv;
+      const rhoGS = Math.log(1 + totOv);
+      document.getElementById('ovTotal').textContent = totOv.toFixed(2);
+      document.getElementById('ovRho').textContent = (gate * rhoGS).toFixed(2);
+
+      ctx.strokeStyle = pal.border; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(splitX, 12); ctx.lineTo(splitX, H - 12); ctx.stroke();
+
+      const rx = splitX + 14, rw = W - splitX - 24;
+      ctx.fillStyle = pal.fg; ctx.font = '700 12px -apple-system, sans-serif';
+      ctx.fillText('Pair Overlap Ω', rx, 32);
+
+      // Live 3x3 Lattice Shifts contribution mini-grid
+      const gSz = Math.min(rw, 110), c3 = gSz / 3, gx0 = rx + (rw - gSz)/2, gy0 = 44;
+      for (let nx=-1;nx<=1;nx++) for (let ny=-1;ny<=1;ny++) {
+        const dx = phys.jx+nx-ix, dy = phys.jy+ny-iy;
+        const ov = Math.exp(-(dx*dx+dy*dy)/(4*s*s));
+        rr(ctx, gx0+(nx+1)*c3+2, gy0+(ny+1)*c3+2, c3-4, c3-4, 4);
+        ctx.fillStyle = `rgba(168,45,119,${Math.max(0.08, Math.min(0.95, ov*1.3))})`; ctx.fill();
+      }
+      ctx.fillStyle = pal.muted; ctx.font = '600 11.5px -apple-system, sans-serif';
+      ctx.fillText('3×3 shifts', gx0 + gSz/2 - 28, gy0 + gSz + 18);
+
+      // Live bars: Direct vs Periodic vs Gated Density
+      const bars = [
+        { lbl: 'Direct',   val: Math.min(1, directOv),       col: pal.site },
+        { lbl: 'Periodic', val: Math.min(1, periodicOv),     col: pal.elem },
+        { lbl: 'g · ρ',    val: Math.min(1, gate * rhoGS),   col: pal.cell }
+      ];
+      bars.forEach((b, idx) => {
+        const by = gy0 + gSz + 36 + idx * 36;
+        ctx.fillStyle = b.col; ctx.font = '700 12px -apple-system, sans-serif'; ctx.fillText(b.lbl, rx, by);
+        rr(ctx, rx, by + 6, rw, 8, 4); ctx.fillStyle = pal.grid; ctx.fill();
+        rr(ctx, rx, by + 6, Math.max(6, rw * b.val), 8, 4); ctx.fillStyle = b.col; ctx.fill();
+      });
+    }
+
+    function drawMobiusLab() {
+      const pal = getPal();
+      const { ctx, W, H } = fitCanvas(document.getElementById('mobiusCanvas'));
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+      const padL=44, padR=18, padT=18, padB=28, pW=W-padL-padR, pH=H-padT-padB;
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let k=0;k<=4;k++) { const y=padT+(k/4)*pH; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+pW,y); ctx.stroke(); }
+
+      const yD = padT + (1 - logNorm(D_DATA)) * pH;
+      ctx.save(); ctx.strokeStyle = pal.muted; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(padL, yD); ctx.lineTo(padL+pW, yD); ctx.stroke(); ctx.restore();
+
+      [{g:phys.gf,col:pal.site},{g:phys.gy,col:pal.cell},{g:phys.ge,col:pal.elem}].forEach(c => {
+        ctx.beginPath();
+        for (let i=0;i<=80;i++) {
+          const u=i/80, x=padL+u*pW, y=padT+(1-logNorm(sigmaQ(u,c.g)))*pH;
+          if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle=c.col; ctx.lineWidth=2.4; ctx.lineCap='round'; ctx.stroke();
+        const v=psiFwd(D_DATA), tq=v/(v+c.g*(1-v));
+        ctx.fillStyle=c.col; ctx.beginPath(); ctx.arc(padL+tq*pW, yD, 4.5, 0, Math.PI*2); ctx.fill();
+      });
+
+      // Smooth Monotonic Gate curve
+      ctx.save(); ctx.beginPath();
+      for (let i=0;i<=80;i++) {
+        const u=i/80, g=geomGate(sigmaQ(u,phys.gy), sigmaQ(u,phys.gf));
+        const x=padL+u*pW, y=padT+(1-g)*pH;
+        if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=PAPER.coral; ctx.lineWidth=2.1; ctx.setLineDash([5,3]); ctx.stroke(); ctx.restore();
+
+      ctx.fillStyle=pal.muted; ctx.font='500 12px ui-monospace, monospace';
+      ctx.fillText('80', 14, padT+6); ctx.fillText('.002', 6, padT+pH);
+      ctx.fillText('u = 0', padL, H-6); ctx.fillText('u = 1', padL+pW-36, H-6);
+    }
+
+    // =========================================================================
+    // TAB 4: CLEAN BENCHMARKS (EXACT PAPER PALETTE)
+    // =========================================================================
+    const benchState = { mode: 'exact', topk: 'top20' };
+
+    function drawPareto() {
+      const pal = getPal();
+      const { ctx, W, H } = fitCanvas(document.getElementById('paretoCanvas'));
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+      const padL=48, padR=20, padT=20, padB=38, pW=W-padL-padR, pH=H-padT-padB;
+      const xMin=0.45, xMax=3.7, yMin=29, yMax=51;
+      const toX = t => padL + ((Math.log10(t)-xMin)/(xMax-xMin))*pW;
+      const toY = s => padT + (1-(s-yMin)/(yMax-yMin))*pH;
+
+      // Dominated region in soft paper plum tint #eedae7
+      ctx.fillStyle = pal.light ? 'rgba(238,218,231,0.55)' : 'rgba(168,45,119,0.14)';
+      ctx.fillRect(toX(6.4), toY(42.68), padL+pW-toX(6.4), padT+pH-toY(42.68));
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      [30,35,40,45,50].forEach(y => {
+        const py=toY(y); ctx.beginPath(); ctx.moveTo(padL,py); ctx.lineTo(padL+pW,py); ctx.stroke();
+        ctx.fillStyle=pal.muted; ctx.font='500 12px ui-monospace, monospace'; ctx.fillText(y+'%', 6, py+4);
+      });
+      [10,100,1000].forEach(t => {
+        const px=toX(t); ctx.beginPath(); ctx.moveTo(px,padT); ctx.lineTo(px,padT+pH); ctx.stroke();
+        ctx.fillStyle=pal.muted; ctx.font='500 12px ui-monospace, monospace'; ctx.fillText(t+'s', px-12, padT+pH+18);
+      });
+      ctx.fillStyle=pal.muted; ctx.font='600 12px -apple-system, sans-serif';
+      ctx.fillText('Sampling time (s / 1,000 crystals)', padL+pW*0.24, H-5);
+
+      ctx.save(); ctx.strokeStyle=pal.cell; ctx.setLineDash([4,3]); ctx.lineWidth=1.7;
+      ctx.beginPath(); ctx.moveTo(toX(6.4),toY(42.68)); ctx.lineTo(toX(22.36),toY(47.49)); ctx.stroke(); ctx.restore();
+
+      [
+        { name:'DiffraCSP', t:6.4,   s:42.68, col:pal.cell,  star:true,  ox:10,   oy:-8 },
+        { name:'Crystalite',t:22.36, s:47.49, col:pal.site,  star:false, ox:10,   oy:4  },
+        { name:'CrystalDiT',t:73.72, s:41.70, col:pal.muted, star:false, ox:8,    oy:-6 },
+        { name:'ADiT',      t:84.81, s:36.76, col:pal.muted, star:false, ox:-34,  oy:4  },
+        { name:'DiffCSP',   t:237,   s:38.60, col:pal.muted, star:false, ox:8,    oy:4  },
+        { name:'FlowMM',    t:1560,  s:31.64, col:pal.muted, star:false, ox:-56,  oy:4  },
+        { name:'MatterGen', t:2639,  s:42.29, col:pal.muted, star:false, ox:-72,  oy:-10 }
+      ].forEach(p => {
+        const px=toX(p.t), py=toY(p.s);
+        ctx.fillStyle=p.col; ctx.beginPath(); ctx.arc(px, py, p.star?7:5, 0, Math.PI*2); ctx.fill();
+        if (p.star) { ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); }
+        ctx.fillStyle=p.star?pal.cell:pal.fg; ctx.font=(p.star?'700':'500')+' 12px -apple-system, sans-serif';
+        ctx.fillText(p.name, px+p.ox, py+p.oy);
+      });
+    }
+
+    const OOD_DATA = {
+      exact: {
+        top20: { splits:['IID','Pair OOD','Proto. OOD','Comp. OOD'], models:[
+          { name:'Crystalite', vals:[75.49,69.75,11.12,73.32], col:'#cfd1d2' },
+          { name:'Bragglite',  vals:[93.81,94.18,35.89,94.55], col:'#7aabd1' },
+          { name:'DiffraCSP',  vals:[95.21,96.15,51.46,95.52], col:'#a82d77' }
+        ]},
+        top1: { splits:['IID','Pair OOD','Proto. OOD','Comp. OOD'], models:[
+          { name:'Crystalite', vals:[30.54,16.81,1.39,27.30],  col:'#cfd1d2' },
+          { name:'Bragglite',  vals:[76.48,75.26,12.37,77.27], col:'#7aabd1' },
+          { name:'DiffraCSP',  vals:[82.05,83.52,20.47,82.96], col:'#a82d77' }
+        ]}
+      },
+      elem: {
+        top20: { splits:['IID','Pair OOD','Proto. OOD','Comp. OOD'], models:[
+          { name:'XRDiff',    vals:[49.78,49.57,4.49,51.39],  col:'#cfd1d2' },
+          { name:'Bragglite', vals:[81.59,80.01,13.86,82.13], col:'#7aabd1' },
+          { name:'DiffraCSP', vals:[93.43,94.61,42.21,93.87], col:'#227443' }
+        ]},
+        top1: { splits:['IID','Pair OOD','Proto. OOD','Comp. OOD'], models:[
+          { name:'XRDiff',    vals:[22.45,21.89,0.59,24.02],  col:'#cfd1d2' },
+          { name:'Bragglite', vals:[56.53,54.46,4.08,57.27],  col:'#7aabd1' },
+          { name:'DiffraCSP', vals:[79.17,80.72,16.26,79.63], col:'#227443' }
+        ]}
+      }
+    };
+
+    document.getElementById('btnBenchExact').onclick = (e) => { benchState.mode='exact'; e.target.dataset.active='true'; document.getElementById('btnBenchElem').dataset.active='false'; drawOODChart(); };
+    document.getElementById('btnBenchElem').onclick  = (e) => { benchState.mode='elem';  e.target.dataset.active='true'; document.getElementById('btnBenchExact').dataset.active='false'; drawOODChart(); };
+    document.getElementById('btnBenchTop').onclick   = (e) => { benchState.topk = benchState.topk==='top20'?'top1':'top20'; e.target.textContent = benchState.topk==='top20'?'Top-20':'Top-1'; drawOODChart(); };
+
+    function drawOODChart() {
+      const pal = getPal();
+      const { ctx, W, H } = fitCanvas(document.getElementById('oodCanvas'));
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+      const data = OOD_DATA[benchState.mode][benchState.topk];
+      const padL=42, padR=16, padT=36, padB=32, pW=W-padL-padR, pH=H-padT-padB;
+
+      ctx.strokeStyle = pal.grid;
+      [0,25,50,75,100].forEach(v => {
+        const y=padT+(1-v/100)*pH; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+pW,y); ctx.stroke();
+        ctx.fillStyle=pal.muted; ctx.font='500 12px ui-monospace, monospace'; ctx.fillText(v+'%', 2, y+4);
+      });
+      let lx = padL;
+      data.models.forEach(m => {
+        rr(ctx, lx, 12, 11, 11, 3); ctx.fillStyle=m.col; ctx.fill();
+        ctx.fillStyle=pal.fg; ctx.font='600 12px -apple-system, sans-serif'; ctx.fillText(m.name, lx+16, 22);
+        lx += ctx.measureText(m.name).width + 32;
+      });
+
+      const gw = pW/data.splits.length, bw = Math.min(26, (gw-22)/data.models.length);
+      data.splits.forEach((sp, si) => {
+        const gx = padL + si*gw + (gw - bw*data.models.length - 6)/2;
+        data.models.forEach((m, mi) => {
+          const val=m.vals[si], bh=(val/100)*pH, bx=gx+mi*(bw+3), by=padT+pH-bh;
+          rr(ctx, bx, by, bw, bh, 5); ctx.fillStyle=m.col; ctx.fill();
+          if (mi===data.models.length-1) {
+            ctx.fillStyle=m.col; ctx.font='700 12px ui-monospace, monospace';
+            ctx.fillText(val.toFixed(1), bx-4, by-6);
+          }
+        });
+        ctx.fillStyle=pal.fg; ctx.font='600 12px -apple-system, sans-serif';
+        ctx.fillText(sp, padL+si*gw+(gw-ctx.measureText(sp).width)/2, H-9);
+      });
+    }
+
+    // =========================================================================
+    // MAIN 60FPS ANIMATION LOOP
+    // =========================================================================
+    let lastTs = performance.now();
+    function tick(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+      state.clock += dt;
+
+      if (state.playing) {
+        if (!state.dragging) state.yaw += dt * 0.36;
+        if (state.u < 1.0) {
+          const rate = state.task === 'pxrd_elemset' ? 0.11 : 0.145;
+          state.u = Math.min(1.0, state.u + dt * rate);
+        } else {
+          state.holdT += dt;
+          if (state.holdT > 2.0) { state.u = 0; state.holdT = 0; }
+        }
+      }
+
+      if (currentTab === 'flow') renderFlowTab();
+      else if (currentTab === 'tdit') renderTditTab();
+      else if (currentTab === 'physics') renderOverlapLab(dt);
+
+      requestAnimationFrame(tick);
+    }
+
+    const btnTheme = document.getElementById('btnStandaloneTheme');
+    if (btnTheme) {
+      btnTheme.onclick = () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.documentElement.classList.toggle('light', !isDark);
+        btnTheme.textContent = isDark ? 'Light' : 'Dark';
+        if (currentTab === 'physics') drawMobiusLab();
+        if (currentTab === 'bench') { drawPareto(); drawOODChart(); }
+      };
+    }
+    updateModulePanel();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
