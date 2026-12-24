@@ -3,6 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://licht0812.github.io/DiffraCSP/">
+    <img alt="Interactive Demo" src="https://img.shields.io/badge/Interactive-Demo-38317b?style=flat-square">
+  </a>
+  <a href="https://licht0812.github.io/DiffraCSP/hero.html">
+    <img alt="Hero Animation" src="https://img.shields.io/badge/Live-Animation-a82d77?style=flat-square">
+  </a>
   <a href="https://github.com/Licht0812/DiffraCSP/stargazers">
     <img alt="GitHub stars" src="https://img.shields.io/github/stars/Licht0812/DiffraCSP?style=social">
   </a>
