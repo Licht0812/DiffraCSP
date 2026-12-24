@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="DiffraCSP: Noise to Crystal Animation">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      @keyframes scanPatch { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(142px); } }
+      @keyframes barElem   { 0%, 8% { transform: scaleX(0.05); } 42%, 90% { transform: scaleX(1.0); } 100% { transform: scaleX(0.05); } }
+      @keyframes barLat    { 0%, 8% { transform: scaleX(0.05); } 56%, 90% { transform: scaleX(1.0); } 100% { transform: scaleX(0.05); } }
+      @keyframes barCoord  { 0%, 8% { transform: scaleX(0.04); } 68%, 90% { transform: scaleX(1.0); } 100% { transform: scaleX(0.04); } }
+      @keyframes gateOpen  { 0%, 20% { transform: scaleX(0.05); } 70%, 90% { transform: scaleX(0.98); } 100% { transform: scaleX(0.05); } }
+      @keyframes shimmer   { to { stroke-dashoffset: -24; } }
+
+      /* Lattice snaps cleanly from faint warped box -> crisp cubic cell BEFORE atoms finish locking! */
+      @keyframes cellForm {
+        0%, 10% { transform: rotate(-10deg) skewX(-20deg) scale(1.22, 0.78); opacity: 0.14; }
+        36%     { transform: rotate(-3deg) skewX(-6deg) scale(1.06, 0.95); opacity: 0.65; }
+        54%,90% { transform: rotate(0deg) skewX(0deg) scale(1, 1); opacity: 1; }
+        100%    { transform: rotate(-10deg) skewX(-20deg) scale(1.22, 0.78); opacity: 0.14; }
+      }
+      /* Coordination bonds and Periodic Gaussian overlaps bloom once crystal locks in */
+      @keyframes bondShow  { 0%, 50% { opacity: 0; } 72%, 90% { opacity: 0.62; } 100% { opacity: 0; } }
+      @keyframes haloBloom { 0%, 48% { opacity: 0; transform: scale(0.55); } 72%, 90% { opacity: 0.94; transform: scale(1.02); } 100% { opacity: 0; transform: scale(0.55); } }
+
+      /* Subtle phase badge swap: Noise -> Crystal */
+      @keyframes lblNoise { 0%, 26% { opacity: 1; } 42%, 92% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes lblCryst { 0%, 38% { opacity: 0; } 56%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+      /* Diffraction curve glides dramatically from shifted/flat noise -> exact match */
+      @keyframes pxrdSync {
+        0%, 10% { transform: translateX(34px) scaleX(0.76) scaleY(0.30); opacity: 0.55; }
+        44%     { transform: translateX(12px) scaleX(0.92) scaleY(0.68); opacity: 0.82; }
+        68%,90% { transform: translateX(0px) scaleX(1) scaleY(1); opacity: 1; }
+        100%    { transform: translateX(34px) scaleX(0.76) scaleY(0.30); opacity: 0.55; }
+      }
+      @keyframes tokPulse  { 0%, 100% { fill: #afacc9; } 50% { fill: #38317b; } }
+      @keyframes floatDot  { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(3px, -4px); } }
+
+      .a-scan    { animation: scanPatch 5.2s ease-in-out infinite; }
+      .a-elem    { transform-origin: 0 0; animation: barElem 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-lat     { transform-origin: 0 0; animation: barLat 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-crd     { transform-origin: 0 0; animation: barCoord 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-gate    { transform-origin: 0 0; animation: gateOpen 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-shimmer { stroke-dasharray: 5 19; animation: shimmer 1.2s linear infinite; }
+      .a-cell    { transform-origin: 0 0; animation: cellForm 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-bond    { animation: bondShow 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-halo    { transform-origin: 0 0; animation: haloBloom 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-pxrd    { transform-origin: 0 0; animation: pxrdSync 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      .a-lbl-n   { animation: lblNoise 8.5s ease-in-out infinite; }
+      .a-lbl-c   { animation: lblCryst 8.5s ease-in-out infinite; }
+      .t1 { animation: tokPulse 2.4s ease-in-out infinite 0.0s; }
+      .t2 { animation: tokPulse 2.4s ease-in-out infinite 0.4s; }
+      .t3 { animation: tokPulse 2.4s ease-in-out infinite 0.8s; }
+      .t4 { animation: tokPulse 2.4s ease-in-out infinite 1.2s; }
+      .t5 { animation: tokPulse 2.4s ease-in-out infinite 1.6s; }
+      .t6 { animation: tokPulse 2.4s ease-in-out infinite 2.0s; }
+      .n-dot { animation: floatDot 3.4s ease-in-out infinite; }
+      @keyframes kf-0 {
+        0%      { transform: translate(30.8px, -11.2px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(36.8px, -16.2px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(13.5px, 0.7px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(30.8px, -11.2px) scale(0.62); opacity: 0.72; }
+      }
+      .at-0 { transform-origin: 15.6px 23.0px; animation: kf-0 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-1 {
+        0%      { transform: translate(-71.2px, 89.5px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-77.2px, 94.5px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(-41.4px, 22.6px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-71.2px, 89.5px) scale(0.62); opacity: 0.72; }
+      }
+      .at-1 { transform-origin: 16.5px -73.7px; animation: kf-1 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-2 {
+        0%      { transform: translate(56.1px, -26.3px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(62.1px, -21.3px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(25.5px, -1.0px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(56.1px, -26.3px) scale(0.62); opacity: 0.72; }
+      }
+      .at-2 { transform-origin: -28.1px -15.4px; animation: kf-2 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-3 {
+        0%      { transform: translate(95.4px, 2.9px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(89.4px, -2.1px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(35.8px, 16.4px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(95.4px, 2.9px) scale(0.62); opacity: 0.72; }
+      }
+      .at-3 { transform-origin: -74.0px 44.6px; animation: kf-3 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-4 {
+        0%      { transform: translate(-112.1px, -16.7px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-106.1px, -11.7px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(-39.9px, -24.3px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-112.1px, -16.7px) scale(0.62); opacity: 0.72; }
+      }
+      .at-4 { transform-origin: 46.1px -9.9px; animation: kf-4 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-5 {
+        0%      { transform: translate(78.7px, -63.9px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(72.7px, -58.9px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(40.1px, -11.7px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(78.7px, -63.9px) scale(0.62); opacity: 0.72; }
+      }
+      .at-5 { transform-origin: 0.0px 51.8px; animation: kf-5 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-6 {
+        0%      { transform: translate(-126.8px, -11.3px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-120.8px, -16.3px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(-46.4px, -24.6px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-126.8px, -11.3px) scale(0.62); opacity: 0.72; }
+      }
+      .at-6 { transform-origin: 78.2px 59.5px; animation: kf-6 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-7 {
+        0%      { transform: translate(-11.3px, -60.9px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-17.3px, -55.9px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(5.4px, -24.9px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-11.3px, -60.9px) scale(0.62); opacity: 0.72; }
+      }
+      .at-7 { transform-origin: 0.0px -0.0px; animation: kf-7 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-8 {
+        0%      { transform: translate(148.9px, 101.0px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(154.9px, 106.0px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(40.4px, 62.2px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(148.9px, 101.0px) scale(0.62); opacity: 0.72; }
+      }
+      .at-8 { transform-origin: -78.9px -60.0px; animation: kf-8 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-9 {
+        0%      { transform: translate(-94.6px, 58.1px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-100.6px, 53.1px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(-45.2px, 6.9px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-94.6px, 58.1px) scale(0.62); opacity: 0.72; }
+      }
+      .at-9 { transform-origin: 0.0px -55.4px; animation: kf-9 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-10 {
+        0%      { transform: translate(120.0px, -58.9px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(126.0px, -53.9px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(55.0px, -3.2px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(120.0px, -58.9px) scale(0.62); opacity: 0.72; }
+      }
+      .at-10 { transform-origin: -50.7px 10.9px; animation: kf-10 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-11 {
+        0%      { transform: translate(-88.3px, 120.4px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-94.3px, 125.4px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(-52.8px, 31.6px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-88.3px, 120.4px) scale(0.62); opacity: 0.72; }
+      }
+      .at-11 { transform-origin: 83.7px -50.5px; animation: kf-11 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-12 {
+        0%      { transform: translate(-99.0px, -73.2px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-93.0px, -78.2px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(-25.9px, -43.6px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-99.0px, -73.2px) scale(0.62); opacity: 0.72; }
+      }
+      .at-12 { transform-origin: 32.8px 17.9px; animation: kf-12 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-13 {
+        0%      { transform: translate(124.9px, -78.8px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(118.9px, -73.8px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(60.0px, -10.0px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(124.9px, -78.8px) scale(0.62); opacity: 0.72; }
+      }
+      .at-13 { transform-origin: -19.8px 88.6px; animation: kf-13 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+      @keyframes kf-14 {
+        0%      { transform: translate(-67.7px, 74.7px) scale(0.62); opacity: 0.72; }
+        10%     { transform: translate(-61.7px, 79.7px) scale(0.66); opacity: 0.78; }
+        42%     { transform: translate(-37.7px, 17.6px) scale(0.86); opacity: 0.90; }
+        68%,90% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        100%    { transform: translate(-67.7px, 74.7px) scale(0.62); opacity: 0.72; }
+      }
+      .at-14 { transform-origin: -21.4px -31.6px; animation: kf-14 8.5s cubic-bezier(.42,0,.18,1) infinite; }
+    </style>
+
+    <radialGradient id="spSteel" cx="35%" cy="32%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#7aabd1"/><stop offset="100%" stop-color="#3c5d78"/></radialGradient>
+    <radialGradient id="spIndigo" cx="35%" cy="32%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#4e469e"/><stop offset="100%" stop-color="#1e1a4a"/></radialGradient>
+    <radialGradient id="spCoral" cx="35%" cy="32%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#e97353"/><stop offset="100%" stop-color="#8c4532"/></radialGradient>
+    <radialGradient id="gHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e97353" stop-opacity="0.30"/><stop offset="55%" stop-color="#227443" stop-opacity="0.14"/><stop offset="100%" stop-color="#227443" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ovHot" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#a82d77" stop-opacity="0.46"/><stop offset="100%" stop-color="#a82d77" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="436" rx="18" fill="#ffffff" stroke="#dfe1e6" stroke-width="1.6"/>
+
+  <!-- TOP-LEFT: SMOOTH PXRD -> TOKENS & COMPOSITION -->
+  <g transform="translate(28, 28)">
+    <rect x="0" y="0" width="210" height="108" rx="12" fill="#f2f1f8" stroke="#d6d1e4" stroke-width="1.3"/>
+    <rect class="a-scan" x="18" y="14" width="32" height="72" rx="6" fill="#38317b" fill-opacity="0.14" stroke="#38317b" stroke-width="1.1"/>
+    <path d="M 18.00 86.00 C 18.49 85.99, 19.95 86.01, 20.92 85.97 C 21.90 85.94, 22.87 85.97, 23.85 85.78 C 24.82 85.59, 25.80 85.49, 26.77 84.83 C 27.75 84.17, 28.72 83.27, 29.70 81.83 C 30.67 80.39, 31.65 78.04, 32.62 76.20 C 33.60 74.37, 34.57 71.78, 35.55 70.84 C 36.52 69.90, 37.50 69.76, 38.47 70.55 C 39.45 71.34, 40.42 73.84, 41.39 75.58 C 42.37 77.32, 43.34 79.88, 44.32 81.00 C 45.29 82.11, 46.27 83.04, 47.24 82.29 C 48.22 81.53, 49.19 80.06, 50.17 76.45 C 51.14 72.85, 52.12 67.09, 53.09 60.67 C 54.07 54.26, 55.04 44.35, 56.02 37.96 C 56.99 31.58, 57.97 24.17, 58.94 22.37 C 59.92 20.56, 60.89 22.93, 61.87 27.13 C 62.84 31.33, 63.82 40.99, 64.79 47.57 C 65.76 54.14, 66.74 62.28, 67.71 66.56 C 68.69 70.85, 69.66 72.92, 70.64 73.28 C 71.61 73.63, 72.59 70.80, 73.56 68.70 C 74.54 66.59, 75.51 62.44, 76.49 60.64 C 77.46 58.83, 78.44 57.41, 79.41 57.87 C 80.39 58.34, 81.36 61.04, 82.34 63.44 C 83.31 65.84, 84.29 70.04, 85.26 72.29 C 86.24 74.54, 87.21 76.81, 88.18 76.93 C 89.16 77.04, 90.13 75.68, 91.11 72.98 C 92.08 70.29, 93.06 65.17, 94.03 60.75 C 95.01 56.33, 95.98 49.87, 96.96 46.46 C 97.93 43.05, 98.91 40.15, 99.88 40.29 C 100.86 40.42, 101.83 43.73, 102.81 47.28 C 103.78 50.84, 104.76 57.33, 105.73 61.62 C 106.71 65.91, 107.68 70.65, 108.66 73.04 C 109.63 75.43, 110.61 76.18, 111.58 75.97 C 112.55 75.76, 113.53 73.33, 114.50 71.77 C 115.48 70.21, 116.45 67.46, 117.43 66.61 C 118.40 65.75, 119.38 65.69, 120.35 66.65 C 121.33 67.60, 122.30 70.33, 123.28 72.33 C 124.25 74.33, 125.23 77.21, 126.20 78.64 C 127.18 80.08, 128.15 81.13, 129.13 80.95 C 130.10 80.78, 131.08 79.57, 132.05 77.60 C 133.03 75.63, 134.00 72.27, 134.97 69.14 C 135.95 66.02, 136.92 61.60, 137.90 58.85 C 138.87 56.10, 139.85 53.32, 140.82 52.66 C 141.80 52.00, 142.77 53.03, 143.75 54.87 C 144.72 56.71, 145.70 60.69, 146.67 63.70 C 147.65 66.72, 148.62 70.65, 149.60 72.97 C 150.57 75.29, 151.55 77.00, 152.52 77.59 C 153.50 78.19, 154.47 77.43, 155.45 76.54 C 156.42 75.65, 157.39 73.53, 158.37 72.23 C 159.34 70.94, 160.32 69.29, 161.29 68.79 C 162.27 68.28, 163.24 68.52, 164.22 69.22 C 165.19 69.91, 166.17 71.74, 167.14 72.94 C 168.12 74.14, 169.09 75.76, 170.07 76.41 C 171.04 77.07, 172.02 77.07, 172.99 76.88 C 173.97 76.70, 174.94 75.62, 175.92 75.33 C 176.89 75.04, 177.87 74.73, 178.84 75.15 C 179.82 75.57, 180.79 76.79, 181.76 77.88 C 182.74 78.97, 183.71 80.62, 184.69 81.71 C 185.66 82.80, 186.64 83.77, 187.61 84.41 C 188.59 85.06, 189.81 85.36, 190.54 85.59 C 191.27 85.82, 191.76 85.78, 192.00 85.82 L 192.00 86.00 L 18.00 86.00 Z" fill="#38317b" fill-opacity="0.10"/>
+    <path d="M 18.00 86.00 C 18.49 85.99, 19.95 86.01, 20.92 85.97 C 21.90 85.94, 22.87 85.97, 23.85 85.78 C 24.82 85.59, 25.80 85.49, 26.77 84.83 C 27.75 84.17, 28.72 83.27, 29.70 81.83 C 30.67 80.39, 31.65 78.04, 32.62 76.20 C 33.60 74.37, 34.57 71.78, 35.55 70.84 C 36.52 69.90, 37.50 69.76, 38.47 70.55 C 39.45 71.34, 40.42 73.84, 41.39 75.58 C 42.37 77.32, 43.34 79.88, 44.32 81.00 C 45.29 82.11, 46.27 83.04, 47.24 82.29 C 48.22 81.53, 49.19 80.06, 50.17 76.45 C 51.14 72.85, 52.12 67.09, 53.09 60.67 C 54.07 54.26, 55.04 44.35, 56.02 37.96 C 56.99 31.58, 57.97 24.17, 58.94 22.37 C 59.92 20.56, 60.89 22.93, 61.87 27.13 C 62.84 31.33, 63.82 40.99, 64.79 47.57 C 65.76 54.14, 66.74 62.28, 67.71 66.56 C 68.69 70.85, 69.66 72.92, 70.64 73.28 C 71.61 73.63, 72.59 70.80, 73.56 68.70 C 74.54 66.59, 75.51 62.44, 76.49 60.64 C 77.46 58.83, 78.44 57.41, 79.41 57.87 C 80.39 58.34, 81.36 61.04, 82.34 63.44 C 83.31 65.84, 84.29 70.04, 85.26 72.29 C 86.24 74.54, 87.21 76.81, 88.18 76.93 C 89.16 77.04, 90.13 75.68, 91.11 72.98 C 92.08 70.29, 93.06 65.17, 94.03 60.75 C 95.01 56.33, 95.98 49.87, 96.96 46.46 C 97.93 43.05, 98.91 40.15, 99.88 40.29 C 100.86 40.42, 101.83 43.73, 102.81 47.28 C 103.78 50.84, 104.76 57.33, 105.73 61.62 C 106.71 65.91, 107.68 70.65, 108.66 73.04 C 109.63 75.43, 110.61 76.18, 111.58 75.97 C 112.55 75.76, 113.53 73.33, 114.50 71.77 C 115.48 70.21, 116.45 67.46, 117.43 66.61 C 118.40 65.75, 119.38 65.69, 120.35 66.65 C 121.33 67.60, 122.30 70.33, 123.28 72.33 C 124.25 74.33, 125.23 77.21, 126.20 78.64 C 127.18 80.08, 128.15 81.13, 129.13 80.95 C 130.10 80.78, 131.08 79.57, 132.05 77.60 C 133.03 75.63, 134.00 72.27, 134.97 69.14 C 135.95 66.02, 136.92 61.60, 137.90 58.85 C 138.87 56.10, 139.85 53.32, 140.82 52.66 C 141.80 52.00, 142.77 53.03, 143.75 54.87 C 144.72 56.71, 145.70 60.69, 146.67 63.70 C 147.65 66.72, 148.62 70.65, 149.60 72.97 C 150.57 75.29, 151.55 77.00, 152.52 77.59 C 153.50 78.19, 154.47 77.43, 155.45 76.54 C 156.42 75.65, 157.39 73.53, 158.37 72.23 C 159.34 70.94, 160.32 69.29, 161.29 68.79 C 162.27 68.28, 163.24 68.52, 164.22 69.22 C 165.19 69.91, 166.17 71.74, 167.14 72.94 C 168.12 74.14, 169.09 75.76, 170.07 76.41 C 171.04 77.07, 172.02 77.07, 172.99 76.88 C 173.97 76.70, 174.94 75.62, 175.92 75.33 C 176.89 75.04, 177.87 74.73, 178.84 75.15 C 179.82 75.57, 180.79 76.79, 181.76 77.88 C 182.74 78.97, 183.71 80.62, 184.69 81.71 C 185.66 82.80, 186.64 83.77, 187.61 84.41 C 188.59 85.06, 189.81 85.36, 190.54 85.59 C 191.27 85.82, 191.76 85.78, 192.00 85.82" fill="none" stroke="#38317b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="16" y1="86" x2="194" y2="86" stroke="#808285" stroke-width="1"/>
+    <text x="105" y="101" text-anchor="middle" class="f-sans" font-size="12" font-weight="700" fill="#38317b">PXRD</text>
+
+    <g transform="translate(252, 0)">
+      <rect x="0" y="0" width="206" height="108" rx="12" fill="#fafafb" stroke="#dfe1e6" stroke-width="1.3"/>
+      <text x="16" y="24" class="f-sans" font-size="12" font-weight="700" fill="#38317b">PXRD tokens</text>
+      <rect class="t1" x="16"  y="34" width="24" height="18" rx="5" fill="#afacc9"/>
+      <rect class="t2" x="45"  y="34" width="24" height="18" rx="5" fill="#afacc9"/>
+      <rect class="t3" x="74"  y="34" width="24" height="18" rx="5" fill="#afacc9"/>
+      <rect class="t4" x="103" y="34" width="24" height="18" rx="5" fill="#afacc9"/>
+      <rect class="t5" x="132" y="34" width="24" height="18" rx="5" fill="#afacc9"/>
+      <rect class="t6" x="161" y="34" width="24" height="18" rx="5" fill="#afacc9"/>
+      <text x="16" y="84" class="f-sans" font-size="12" font-weight="600" fill="#4b4d50">Composition</text>
+      <circle cx="114" cy="80" r="6" fill="#e97353" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="130" cy="80" r="6" fill="#e97353" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="146" cy="80" r="6" fill="#e97353" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="162" cy="80" r="6" fill="#7aabd1" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="178" cy="80" r="6" fill="#38317b" stroke="#ffffff" stroke-width="1.2"/>
+    </g>
+  </g>
+  <line x1="242.00" y1="82.00" x2="267.20" y2="82.00" stroke="#38317b" stroke-width="2.0" stroke-linecap="butt"/>
+  <polygon points="274.00,82.00 265.50,86.40 265.50,77.60" fill="#38317b"/>
+  <line x1="492.00" y1="82.00" x2="547.40" y2="82.00" stroke="#38317b" stroke-width="2.2" stroke-linecap="butt"/>
+  <polygon points="555.00,82.00 545.50,86.80 545.50,77.20" fill="#38317b"/>
+  <line x1="494.00" y1="82.00" x2="543.50" y2="82.00" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.65" stroke-linecap="round" class="a-shimmer"/>
+
+  <!-- BOTTOM-LEFT: NOISE + ASYNCHRONOUS CHANNELS -->
+  <g transform="translate(28, 156)">
+    <rect x="0" y="0" width="458" height="254" rx="14" fill="#fafafb" stroke="#dfe1e6" stroke-width="1.3"/>
+    <g transform="translate(16, 20)">
+      <rect x="0" y="0" width="96" height="176" rx="12" fill="#ffffff" stroke="#dfe1e6" stroke-width="1.1"/>
+      <g class="n-dot">
+        <circle cx="34" cy="42" r="4" fill="#a82d77" opacity="0.8"/><circle cx="62" cy="54" r="4" fill="#1d55a1" opacity="0.8"/>
+        <circle cx="48" cy="76" r="4" fill="#227443" opacity="0.8"/><circle cx="28" cy="96" r="4" fill="#e97353" opacity="0.8"/>
+        <circle cx="66" cy="108" r="4" fill="#7aabd1" opacity="0.85"/><circle cx="44" cy="126" r="4" fill="#a82d77" opacity="0.75"/>
+        <circle cx="60" cy="144" r="4" fill="#227443" opacity="0.8"/><circle cx="32" cy="148" r="4" fill="#1d55a1" opacity="0.75"/>
+        <circle cx="52" cy="30" r="3.5" fill="#e97353" opacity="0.75"/><circle cx="72" cy="80" r="3.5" fill="#afacc9" opacity="0.9"/>
+        <circle cx="24" cy="64" r="3.5" fill="#7aabd1" opacity="0.8"/><circle cx="54" cy="104" r="3.5" fill="#38317b" opacity="0.7"/>
+      </g>
+      <text x="48" y="204" text-anchor="middle" class="f-sans" font-size="13" font-weight="700" fill="#4b4d50">Noise</text>
+    </g>
+    <g transform="translate(132, 20)">
+      <rect x="0" y="0" width="308" height="52" rx="10" fill="#f7ecf2" stroke="#eacdde" stroke-width="1.3"/>
+      <text x="16" y="23" class="f-sans" font-size="13" font-weight="700" fill="#a82d77">Lattice</text>
+      <g transform="translate(16, 33)">
+        <rect x="0" y="0" width="246" height="8" rx="4" fill="#ffffff"/>
+        <rect class="a-lat" x="0" y="0" width="246" height="8" rx="4" fill="#a82d77"/>
+      </g>
+      <path d="M 281.4 26.3 V 21.9 A 3.6 3.6 0 0 1 288.29 20.44" fill="none" stroke="#a82d77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="278.5" y="25.5" width="13" height="9.6" rx="2.5" fill="#a82d77"/>
+        <circle cx="285.0" cy="29.7" r="1.4" fill="#ffffff"/>
+        <line x1="285.0" y1="30.0" x2="285.0" y2="32.2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+
+      <g transform="translate(0, 66)">
+        <rect x="0" y="0" width="308" height="52" rx="10" fill="#edf2f9" stroke="#c9d6e9" stroke-width="1.3"/>
+        <text x="16" y="23" class="f-sans" font-size="13" font-weight="700" fill="#1d55a1">Coords</text>
+        <g transform="translate(16, 33)">
+          <rect x="0" y="0" width="246" height="8" rx="4" fill="#ffffff"/>
+          <rect class="a-crd" x="0" y="0" width="246" height="8" rx="4" fill="#1d55a1"/>
+        </g>
+        <path d="M 281.4 26.3 V 21.9 A 3.6 3.6 0 0 1 288.29 20.44" fill="none" stroke="#1d55a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="278.5" y="25.5" width="13" height="9.6" rx="2.5" fill="#1d55a1"/>
+        <circle cx="285.0" cy="29.7" r="1.4" fill="#ffffff"/>
+        <line x1="285.0" y1="30.0" x2="285.0" y2="32.2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+
+      <g transform="translate(0, 132)">
+        <rect x="0" y="0" width="308" height="52" rx="10" fill="#eef6f1" stroke="#caded2" stroke-width="1.3"/>
+        <text x="16" y="23" class="f-sans" font-size="13" font-weight="700" fill="#227443">Elements</text>
+        <g transform="translate(16, 33)">
+          <rect x="0" y="0" width="246" height="8" rx="4" fill="#ffffff"/>
+          <rect class="a-elem" x="0" y="0" width="246" height="8" rx="4" fill="#227443"/>
+        </g>
+        <path d="M 281.4 26.3 V 23.1 A 3.6 3.6 0 0 1 288.6 23.1 V 26.3" fill="none" stroke="#227443" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="278.5" y="25.5" width="13" height="9.6" rx="2.5" fill="#227443"/>
+        <circle cx="285.0" cy="29.7" r="1.4" fill="#ffffff"/>
+        <line x1="285.0" y1="30.0" x2="285.0" y2="32.2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <text x="154" y="212" text-anchor="middle" class="f-sans" font-size="12" font-style="italic" fill="#808285">Asynchronous noise schedule</text>
+    </g>
+  </g>
+  <line x1="492.00" y1="282.00" x2="547.40" y2="282.00" stroke="#4b4d50" stroke-width="2.2" stroke-linecap="butt"/>
+  <polygon points="555.00,282.00 545.50,286.80 545.50,277.20" fill="#4b4d50"/>
+  <line x1="494.00" y1="282.00" x2="543.50" y2="282.00" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.65" stroke-linecap="round" class="a-shimmer"/>
+
+  <!-- CENTER: DiffraCSP DUAL-STREAM -->
+  <g transform="translate(562, 28)">
+    <rect x="0" y="0" width="234" height="382" rx="16" fill="#ffffff" stroke="#4b4d50" stroke-width="1.6"/>
+    <text x="117" y="30" text-anchor="middle" class="f-sans" font-size="16" font-weight="700" fill="#33363b">DiffraCSP</text>
+    <text x="117" y="49" text-anchor="middle" class="f-sans" font-size="12" fill="#808285">Twinnite-DiT</text>
+
+    <g transform="translate(20, 68)">
+      <rect x="0" y="0" width="194" height="72" rx="12" fill="#f7ecf2" stroke="#a82d77" stroke-width="1.7"/>
+      <text x="97" y="28" text-anchor="middle" class="f-sans" font-size="15" font-weight="700" fill="#a82d77">Cell</text>
+      <rect x="25" y="42" width="16" height="15" rx="4" fill="#a82d77"/>
+      <rect x="47" y="42" width="14" height="15" rx="4" fill="#c779a8"/>
+      <rect x="67" y="42" width="14" height="15" rx="4" fill="#c779a8"/>
+      <rect x="87" y="42" width="14" height="15" rx="4" fill="#c779a8"/>
+      <rect x="107" y="42" width="14" height="15" rx="4" fill="#c779a8"/>
+      <rect x="127" y="42" width="14" height="15" rx="4" fill="#c779a8"/>
+      <rect x="147" y="42" width="14" height="15" rx="4" fill="#c779a8"/>
+    </g>
+
+    <g transform="translate(20, 202)">
+      <rect x="0" y="0" width="194" height="72" rx="12" fill="#edf2f9" stroke="#1d55a1" stroke-width="1.7"/>
+      <text x="97" y="28" text-anchor="middle" class="f-sans" font-size="15" font-weight="700" fill="#1d55a1">Site</text>
+      <rect x="33" y="42" width="20" height="15" rx="4" fill="#1d55a1"/>
+      <rect x="60" y="42" width="20" height="15" rx="4" fill="#1d55a1"/>
+      <rect x="87" y="42" width="20" height="15" rx="4" fill="#1d55a1"/>
+      <rect x="114" y="42" width="20" height="15" rx="4" fill="#1d55a1"/>
+      <rect x="141" y="42" width="20" height="15" rx="4" fill="#1d55a1"/>
+    </g>
+
+    <g transform="translate(20, 316)">
+      <rect x="0" y="0" width="194" height="50" rx="11" fill="#eef6f1" stroke="#227443" stroke-width="1.5"/>
+      <text x="97" y="22" text-anchor="middle" class="f-sans" font-size="12.5" font-weight="700" fill="#227443">Periodic Geometry</text>
+      <g transform="translate(20, 32)">
+        <rect x="0" y="0" width="154" height="8" rx="4" fill="#caded2"/>
+        <rect class="a-gate" x="0" y="0" width="154" height="8" rx="4" fill="#227443"/>
+      </g>
+    </g>
+  </g>
+  <line x1="642.00" y1="224.00" x2="642.00" y2="183.60" stroke="#a82d77" stroke-width="2.2" stroke-linecap="butt"/>
+  <polygon points="642.00,176.00 646.80,185.50 637.20,185.50" fill="#a82d77"/>
+  <line x1="642.00" y1="222.00" x2="642.00" y2="187.50" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.65" stroke-linecap="round" class="a-shimmer"/>
+  <line x1="716.00" y1="176.00" x2="716.00" y2="216.40" stroke="#1d55a1" stroke-width="2.2" stroke-linecap="butt"/>
+  <polygon points="716.00,224.00 711.20,214.50 720.80,214.50" fill="#1d55a1"/>
+  <line x1="716.00" y1="178.00" x2="716.00" y2="212.50" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.65" stroke-linecap="round" class="a-shimmer"/>
+  <line x1="679.00" y1="338.00" x2="679.00" y2="312.80" stroke="#227443" stroke-width="2.0" stroke-linecap="butt"/>
+  <polygon points="679.00,306.00 683.50,314.50 674.50,314.50" fill="#227443"/>
+  <line x1="679.00" y1="336.00" x2="679.00" y2="316.50" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.50" stroke-linecap="round" class="a-shimmer"/>
+  <line x1="803.00" y1="219.00" x2="833.40" y2="219.00" stroke="#1d55a1" stroke-width="2.2" stroke-linecap="butt"/>
+  <polygon points="841.00,219.00 831.50,223.80 831.50,214.20" fill="#1d55a1"/>
+  <line x1="805.00" y1="219.00" x2="829.50" y2="219.00" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.65" stroke-linecap="round" class="a-shimmer"/>
+
+  <!-- RIGHT: DRAMATIC NOISE CLOUD -> LATTICE -> 3D CRYSTAL CONVERGENCE -->
+  <g transform="translate(848, 28)">
+    <rect x="0" y="0" width="324" height="382" rx="16" fill="#fafafb" stroke="#dfe1e6" stroke-width="1.3"/>
+    <text x="20" y="30" class="f-sans" font-size="15" font-weight="700" fill="#33363b">Crystal</text>
+    <!-- Minimal animated state pill top-right: Noise -> Crystal -->
+    <g transform="translate(216, 13)">
+      <g class="a-lbl-n">
+        <rect x="0" y="0" width="90" height="22" rx="11" fill="#f7ecf2" stroke="#eacdde"/>
+        <text x="45" y="15" text-anchor="middle" class="f-sans" font-size="11.5" font-weight="700" fill="#a82d77">Noise Cloud</text>
+      </g>
+      <g class="a-lbl-c">
+        <rect x="0" y="0" width="90" height="22" rx="11" fill="#eef6f1" stroke="#caded2"/>
+        <text x="45" y="15" text-anchor="middle" class="f-sans" font-size="11.5" font-weight="700" fill="#227443">Converged</text>
+      </g>
+    </g>
+
+    <!-- Static center anchor at (162, 152) -->
+    <g transform="translate(162, 152)">
+      <!-- 1. Lattice Frame forms EARLY from faint warped box -> crisp cubic unit cell -->
+      <g class="a-cell">
+        <line x1="-74.0" y1="44.6" x2="-19.8" y2="88.6" stroke="#a82d77" stroke-width="2.2" stroke-linecap="round"/><line x1="-74.0" y1="44.6" x2="-78.9" y2="-60.0" stroke="#a82d77" stroke-width="2.2" stroke-linecap="round"/><line x1="-74.0" y1="44.6" x2="15.6" y2="23.0" stroke="#a82d77" stroke-width="2.2" stroke-linecap="round"/><line x1="-19.8" y1="88.6" x2="-21.4" y2="-31.6" stroke="#696779" stroke-width="1.45" stroke-linecap="round"/><line x1="-19.8" y1="88.6" x2="78.2" y2="59.5" stroke="#696779" stroke-width="1.45" stroke-linecap="round"/><line x1="-78.9" y1="-60.0" x2="-21.4" y2="-31.6" stroke="#696779" stroke-width="1.45" stroke-linecap="round"/><line x1="-78.9" y1="-60.0" x2="16.5" y2="-73.7" stroke="#696779" stroke-width="1.45" stroke-linecap="round"/><line x1="-21.4" y1="-31.6" x2="83.7" y2="-50.5" stroke="#696779" stroke-width="1.45" stroke-linecap="round"/><line x1="15.6" y1="23.0" x2="78.2" y2="59.5" stroke="#939597" stroke-width="1.3" stroke-dasharray="4 3"/><line x1="15.6" y1="23.0" x2="16.5" y2="-73.7" stroke="#939597" stroke-width="1.3" stroke-dasharray="4 3"/><line x1="78.2" y1="59.5" x2="83.7" y2="-50.5" stroke="#696779" stroke-width="1.45" stroke-linecap="round"/><line x1="16.5" y1="-73.7" x2="83.7" y2="-50.5" stroke="#696779" stroke-width="1.45" stroke-linecap="round"/>
+      </g>
+      <!-- 2. Octahedral bonds & Periodic 3D Gaussian Overlaps bloom ONCE atoms settle -->
+      <g class="a-bond"><line x1="0.0" y1="-0.0" x2="-28.1" y2="-15.4" stroke="#4b4d50" stroke-width="1.85" stroke-linecap="round"/><line x1="0.0" y1="-0.0" x2="32.8" y2="17.9" stroke="#4b4d50" stroke-width="1.85" stroke-linecap="round"/><line x1="0.0" y1="-0.0" x2="0.0" y2="51.8" stroke="#4b4d50" stroke-width="1.85" stroke-linecap="round"/><line x1="0.0" y1="-0.0" x2="0.0" y2="-55.4" stroke="#4b4d50" stroke-width="1.85" stroke-linecap="round"/><line x1="0.0" y1="-0.0" x2="-50.7" y2="10.9" stroke="#4b4d50" stroke-width="1.85" stroke-linecap="round"/><line x1="0.0" y1="-0.0" x2="46.1" y2="-9.9" stroke="#4b4d50" stroke-width="1.85" stroke-linecap="round"/></g>
+      <g class="a-halo">
+        <circle cx="-28.1" cy="-15.4" r="22.4" fill="url(#gHalo)"/><circle cx="-28.1" cy="-15.4" r="14.8" fill="none" stroke="#227443" stroke-width="1.0" stroke-dasharray="3.5 3.5" opacity="0.48"/><circle cx="-74.0" cy="44.6" r="30.3" fill="url(#gHalo)"/><circle cx="-74.0" cy="44.6" r="20.0" fill="none" stroke="#227443" stroke-width="1.0" stroke-dasharray="3.5 3.5" opacity="0.48"/><circle cx="0.0" cy="51.8" r="23.3" fill="url(#gHalo)"/><circle cx="0.0" cy="51.8" r="15.4" fill="none" stroke="#227443" stroke-width="1.0" stroke-dasharray="3.5 3.5" opacity="0.48"/><circle cx="0.0" cy="-0.0" r="34.7" fill="url(#gHalo)"/><circle cx="0.0" cy="-0.0" r="22.9" fill="none" stroke="#227443" stroke-width="1.0" stroke-dasharray="3.5 3.5" opacity="0.48"/><circle cx="32.8" cy="17.9" r="26.1" fill="url(#gHalo)"/><circle cx="32.8" cy="17.9" r="17.2" fill="none" stroke="#227443" stroke-width="1.0" stroke-dasharray="3.5 3.5" opacity="0.48"/>
+        <circle cx="-14.1" cy="-7.7" r="14" fill="url(#ovHot)"/><circle cx="16.4" cy="9.0" r="14" fill="url(#ovHot)"/><circle cx="0.0" cy="25.9" r="14" fill="url(#ovHot)"/><circle cx="0.0" cy="-27.7" r="14" fill="url(#ovHot)"/><circle cx="-25.4" cy="5.5" r="14" fill="url(#ovHot)"/><circle cx="23.0" cy="-5.0" r="14" fill="url(#ovHot)"/>
+      </g>
+      <!-- 3. All 15 atoms collapse independently from scattered Gaussian cloud into exact crystal sites! -->
+      <g class="at-0"><circle cx="15.6" cy="23.0" r="7.6" fill="url(#spSteel)" opacity="0.58"/></g><g class="at-1"><circle cx="16.5" cy="-73.7" r="8.1" fill="url(#spSteel)" opacity="0.58"/></g><g class="at-2"><circle cx="-28.1" cy="-15.4" r="8.0" fill="url(#spCoral)" opacity="0.98"/></g><g class="at-3"><circle cx="-74.0" cy="44.6" r="10.8" fill="url(#spSteel)" opacity="0.98"/></g><g class="at-4"><circle cx="46.1" cy="-9.9" r="6.7" fill="url(#spCoral)" opacity="0.62"/></g><g class="at-5"><circle cx="0.0" cy="51.8" r="8.3" fill="url(#spCoral)" opacity="0.98"/></g><g class="at-6"><circle cx="78.2" cy="59.5" r="8.8" fill="url(#spSteel)" opacity="0.58"/></g><g class="at-7"><circle cx="0.0" cy="-0.0" r="12.4" fill="url(#spIndigo)" opacity="0.98"/></g><g class="at-8"><circle cx="-78.9" cy="-60.0" r="8.8" fill="url(#spSteel)" opacity="0.58"/></g><g class="at-9"><circle cx="0.0" cy="-55.4" r="7.2" fill="url(#spCoral)" opacity="0.62"/></g><g class="at-10"><circle cx="-50.7" cy="10.9" r="7.4" fill="url(#spCoral)" opacity="0.62"/></g><g class="at-11"><circle cx="83.7" cy="-50.5" r="9.4" fill="url(#spSteel)" opacity="0.58"/></g><g class="at-12"><circle cx="32.8" cy="17.9" r="9.3" fill="url(#spCoral)" opacity="0.98"/></g><g class="at-13"><circle cx="-19.8" cy="88.6" r="9.7" fill="url(#spSteel)" opacity="0.58"/></g><g class="at-14"><circle cx="-21.4" cy="-31.6" r="10.4" fill="url(#spSteel)" opacity="0.58"/></g>
+    </g>
+
+    <!-- Bottom Diffraction Match -->
+    <g transform="translate(16, 272)">
+      <rect x="0" y="0" width="292" height="94" rx="11" fill="#ffffff" stroke="#dfe1e6" stroke-width="1.2"/>
+      <text x="14" y="20" class="f-sans" font-size="12" font-weight="700" fill="#4b4d50">Diffraction Match</text>
+      <g transform="translate(16, 78)">
+        <path d="M 0.00 -0.00 C 0.73 -0.00, 2.91 0.01, 4.37 -0.02 C 5.83 -0.05, 7.28 -0.02, 8.74 -0.18 C 10.20 -0.33, 11.65 -0.41, 13.11 -0.95 C 14.57 -1.48, 16.02 -2.22, 17.48 -3.39 C 18.94 -4.56, 20.39 -6.47, 21.85 -7.96 C 23.31 -9.45, 24.76 -11.55, 26.22 -12.32 C 27.68 -13.08, 29.13 -13.20, 30.59 -12.56 C 32.04 -11.91, 33.50 -9.88, 34.96 -8.46 C 36.41 -7.05, 37.87 -4.97, 39.33 -4.07 C 40.78 -3.16, 42.24 -2.40, 43.70 -3.02 C 45.15 -3.63, 46.61 -4.83, 48.07 -7.76 C 49.52 -10.68, 50.98 -15.37, 52.44 -20.58 C 53.89 -25.79, 55.35 -33.84, 56.81 -39.03 C 58.26 -44.22, 59.72 -50.23, 61.18 -51.70 C 62.63 -53.17, 64.09 -51.24, 65.55 -47.83 C 67.00 -44.42, 68.46 -36.57, 69.92 -31.23 C 71.37 -25.89, 72.83 -19.27, 74.29 -15.79 C 75.74 -12.31, 77.20 -10.63, 78.66 -10.34 C 80.11 -10.05, 81.57 -12.35, 83.03 -14.06 C 84.48 -15.77, 85.94 -19.14, 87.39 -20.61 C 88.85 -22.07, 90.31 -23.23, 91.76 -22.85 C 93.22 -22.47, 94.68 -20.28, 96.13 -18.33 C 97.59 -16.38, 99.05 -12.97, 100.50 -11.14 C 101.96 -9.31, 103.42 -7.46, 104.87 -7.37 C 106.33 -7.28, 107.79 -8.38, 109.24 -10.57 C 110.70 -12.77, 112.16 -16.92, 113.61 -20.52 C 115.07 -24.11, 116.53 -29.35, 117.98 -32.13 C 119.44 -34.90, 120.90 -37.25, 122.35 -37.14 C 123.81 -37.03, 125.27 -34.35, 126.72 -31.46 C 128.18 -28.57, 129.64 -23.30, 131.09 -19.81 C 132.55 -16.32, 134.01 -12.47, 135.46 -10.53 C 136.92 -8.59, 138.38 -7.98, 139.83 -8.15 C 141.29 -8.32, 142.75 -10.29, 144.20 -11.56 C 145.66 -12.83, 147.11 -15.06, 148.57 -15.76 C 150.03 -16.45, 151.48 -16.50, 152.94 -15.73 C 154.40 -14.95, 155.85 -12.74, 157.31 -11.11 C 158.77 -9.49, 160.22 -7.14, 161.68 -5.98 C 163.14 -4.81, 164.59 -3.96, 166.05 -4.10 C 167.51 -4.24, 168.96 -5.22, 170.42 -6.82 C 171.88 -8.42, 173.33 -11.16, 174.79 -13.70 C 176.25 -16.24, 177.70 -19.83, 179.16 -22.06 C 180.62 -24.29, 182.07 -26.55, 183.53 -27.09 C 184.99 -27.63, 186.44 -26.79, 187.90 -25.29 C 189.36 -23.80, 190.81 -20.57, 192.27 -18.12 C 193.73 -15.66, 195.18 -12.47, 196.64 -10.59 C 198.10 -8.71, 199.55 -7.31, 201.01 -6.83 C 202.46 -6.35, 203.92 -6.96, 205.38 -7.69 C 206.83 -8.41, 208.29 -10.13, 209.75 -11.18 C 211.20 -12.23, 212.66 -13.58, 214.12 -13.99 C 215.57 -14.39, 217.03 -14.20, 218.49 -13.64 C 219.94 -13.07, 221.40 -11.59, 222.86 -10.61 C 224.31 -9.64, 225.77 -8.32, 227.23 -7.79 C 228.68 -7.25, 230.14 -7.26, 231.60 -7.41 C 233.05 -7.55, 234.51 -8.43, 235.97 -8.67 C 237.42 -8.90, 238.88 -9.16, 240.34 -8.82 C 241.79 -8.47, 243.25 -7.49, 244.71 -6.60 C 246.16 -5.71, 247.62 -4.37, 249.08 -3.49 C 250.53 -2.60, 251.99 -1.81, 253.45 -1.29 C 254.90 -0.76, 256.72 -0.52, 257.82 -0.33 C 258.91 -0.14, 259.64 -0.18, 260.00 -0.15 L 260.00 0.00 L 0.00 0.00 Z" fill="#afacc9" fill-opacity="0.42"/>
+        <path class="a-pxrd" d="M 0.00 -0.00 C 0.73 -0.00, 2.91 0.01, 4.37 -0.02 C 5.83 -0.05, 7.28 -0.02, 8.74 -0.18 C 10.20 -0.33, 11.65 -0.41, 13.11 -0.95 C 14.57 -1.48, 16.02 -2.22, 17.48 -3.39 C 18.94 -4.56, 20.39 -6.47, 21.85 -7.96 C 23.31 -9.45, 24.76 -11.55, 26.22 -12.32 C 27.68 -13.08, 29.13 -13.20, 30.59 -12.56 C 32.04 -11.91, 33.50 -9.88, 34.96 -8.46 C 36.41 -7.05, 37.87 -4.97, 39.33 -4.07 C 40.78 -3.16, 42.24 -2.40, 43.70 -3.02 C 45.15 -3.63, 46.61 -4.83, 48.07 -7.76 C 49.52 -10.68, 50.98 -15.37, 52.44 -20.58 C 53.89 -25.79, 55.35 -33.84, 56.81 -39.03 C 58.26 -44.22, 59.72 -50.23, 61.18 -51.70 C 62.63 -53.17, 64.09 -51.24, 65.55 -47.83 C 67.00 -44.42, 68.46 -36.57, 69.92 -31.23 C 71.37 -25.89, 72.83 -19.27, 74.29 -15.79 C 75.74 -12.31, 77.20 -10.63, 78.66 -10.34 C 80.11 -10.05, 81.57 -12.35, 83.03 -14.06 C 84.48 -15.77, 85.94 -19.14, 87.39 -20.61 C 88.85 -22.07, 90.31 -23.23, 91.76 -22.85 C 93.22 -22.47, 94.68 -20.28, 96.13 -18.33 C 97.59 -16.38, 99.05 -12.97, 100.50 -11.14 C 101.96 -9.31, 103.42 -7.46, 104.87 -7.37 C 106.33 -7.28, 107.79 -8.38, 109.24 -10.57 C 110.70 -12.77, 112.16 -16.92, 113.61 -20.52 C 115.07 -24.11, 116.53 -29.35, 117.98 -32.13 C 119.44 -34.90, 120.90 -37.25, 122.35 -37.14 C 123.81 -37.03, 125.27 -34.35, 126.72 -31.46 C 128.18 -28.57, 129.64 -23.30, 131.09 -19.81 C 132.55 -16.32, 134.01 -12.47, 135.46 -10.53 C 136.92 -8.59, 138.38 -7.98, 139.83 -8.15 C 141.29 -8.32, 142.75 -10.29, 144.20 -11.56 C 145.66 -12.83, 147.11 -15.06, 148.57 -15.76 C 150.03 -16.45, 151.48 -16.50, 152.94 -15.73 C 154.40 -14.95, 155.85 -12.74, 157.31 -11.11 C 158.77 -9.49, 160.22 -7.14, 161.68 -5.98 C 163.14 -4.81, 164.59 -3.96, 166.05 -4.10 C 167.51 -4.24, 168.96 -5.22, 170.42 -6.82 C 171.88 -8.42, 173.33 -11.16, 174.79 -13.70 C 176.25 -16.24, 177.70 -19.83, 179.16 -22.06 C 180.62 -24.29, 182.07 -26.55, 183.53 -27.09 C 184.99 -27.63, 186.44 -26.79, 187.90 -25.29 C 189.36 -23.80, 190.81 -20.57, 192.27 -18.12 C 193.73 -15.66, 195.18 -12.47, 196.64 -10.59 C 198.10 -8.71, 199.55 -7.31, 201.01 -6.83 C 202.46 -6.35, 203.92 -6.96, 205.38 -7.69 C 206.83 -8.41, 208.29 -10.13, 209.75 -11.18 C 211.20 -12.23, 212.66 -13.58, 214.12 -13.99 C 215.57 -14.39, 217.03 -14.20, 218.49 -13.64 C 219.94 -13.07, 221.40 -11.59, 222.86 -10.61 C 224.31 -9.64, 225.77 -8.32, 227.23 -7.79 C 228.68 -7.25, 230.14 -7.26, 231.60 -7.41 C 233.05 -7.55, 234.51 -8.43, 235.97 -8.67 C 237.42 -8.90, 238.88 -9.16, 240.34 -8.82 C 241.79 -8.47, 243.25 -7.49, 244.71 -6.60 C 246.16 -5.71, 247.62 -4.37, 249.08 -3.49 C 250.53 -2.60, 251.99 -1.81, 253.45 -1.29 C 254.90 -0.76, 256.72 -0.52, 257.82 -0.33 C 258.91 -0.14, 259.64 -0.18, 260.00 -0.15" fill="none" stroke="#1d55a1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <line x1="14" y1="78" x2="278" y2="78" stroke="#cfd1d2" stroke-width="1"/>
+    </g>
+  </g>
+</svg>
